@@ -40,5 +40,9 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./forms": "./forms/src/public-api.ts"
   }
 }

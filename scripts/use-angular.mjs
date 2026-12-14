@@ -12,7 +12,8 @@ const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
 const dev = manifest.devDependencies;
 // The packaging tools only support the current major; the tests don't need them.
 const buildOnly = new Set([
-  'ng-packagr',
+  '@angular/build',
+  '@angular/cli',
   '@angular/compiler-cli',
   '@arethetypeswrong/cli',
   'publint',

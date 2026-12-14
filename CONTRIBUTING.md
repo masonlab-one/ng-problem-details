@@ -28,7 +28,7 @@ npm test            # unit tests (Vitest)
 npm run lint        # ESLint (typescript-eslint strict, type-checked)
 npm run typecheck
 npm run format      # Prettier
-npm run build       # ng-packagr, into dist/
+npm run build       # Angular CLI library builder, into dist/
 npm run api         # public API against etc/*.api.md
 npm run lint:package # publint + are-the-types-wrong
 ```

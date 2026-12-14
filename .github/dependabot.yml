@@ -6,7 +6,7 @@ updates:
       interval: weekly
     groups:
       angular:
-        patterns: ['@angular/*', 'ng-packagr']
+        patterns: ['@angular/*']
   - package-ecosystem: github-actions
     directory: /
     schedule:
