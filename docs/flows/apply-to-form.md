@@ -5,6 +5,75 @@ _Step 5 of 7 in the [reading order](../README.md#reading-order)._
 `applyProblemToForm(form, problem, options)` (from `@masonlab/ng-problem-details/forms`) puts each server message on
 the matching control and returns the messages that match no control, for a summary.
 
+## Example
+
+A reactive form that shows each server message on its control, nested groups and arrays included, and the rest in a
+summary.
+
+```ts
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { problemOf } from '@masonlab/ng-problem-details';
+import { applyProblemToForm } from '@masonlab/ng-problem-details/forms';
+
+@Component({
+  selector: 'app-order-form',
+  imports: [ReactiveFormsModule],
+  template: `
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <input formControlName="email" />
+      @for (message of form.controls.email.errors?.['server']; track message) {
+        <p class="field-error">{{ message }}</p>
+      }
+      <div formGroupName="address">
+        <input formControlName="city" />
+        @for (message of form.controls.address.controls.city.errors?.['server']; track message) {
+          <p class="field-error">{{ message }}</p>
+        }
+      </div>
+      <div formArrayName="lines">
+        @for (line of lines.controls; track $index) {
+          <input [formControlName]="$index" />
+        }
+      </div>
+      @for (message of summary(); track message) {
+        <p role="alert">{{ message }}</p>
+      }
+      <button type="submit">Place order</button>
+    </form>
+  `,
+})
+export class OrderFormComponent {
+  private readonly http = inject(HttpClient);
+  private readonly fb = inject(FormBuilder);
+
+  readonly form = this.fb.nonNullable.group({
+    email: ['', Validators.required],
+    address: this.fb.nonNullable.group({ city: [''] }),
+    lines: this.fb.nonNullable.array([this.fb.nonNullable.control('')]),
+  });
+  readonly summary = signal<readonly string[]>([]);
+
+  get lines(): FormArray {
+    return this.form.controls.lines;
+  }
+
+  submit(): void {
+    this.summary.set([]);
+    this.http.post('/api/orders', this.form.getRawValue()).subscribe({
+      error: (error: unknown) => {
+        // "Email" -> email, "Address.City" -> address.city, "Lines[0]" -> lines.0
+        const unmatched = applyProblemToForm(this.form, problemOf(error), { errorKey: 'server', markAsTouched: true });
+        this.summary.set(unmatched);
+      },
+    });
+  }
+}
+```
+
+The `server` error is removed the next time the user changes that control, so a stale message never blocks a resubmit.
+
 ## Flow
 
 ```mermaid
