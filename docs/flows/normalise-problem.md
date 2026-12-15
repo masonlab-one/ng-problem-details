@@ -1,0 +1,71 @@
+# Normalise a problem
+
+_Step 3 of 7 in the [reading order](../README.md#reading-order)._
+
+`toApiProblem(response, options)` reads any `HttpErrorResponse` and returns one `ApiProblem`. The interceptor and
+`problemOf` both use it.
+
+## Flow
+
+```mermaid
+flowchart TD
+    R([HttpErrorResponse]) --> S0{"status 0?<br/>(no response: offline, CORS, aborted)"}
+    S0 -->|yes| NET(["code Network, title and detail from<br/>networkProblem, correlation id from headers"])
+    S0 -->|no| PD{"body is an object with title,<br/>type, detail or code?"}
+    PD -->|yes| B["use it as the problem body"]
+    PD -->|no| NB["no body: build from the status"]
+    B --> FIELDS
+    NB --> FIELDS
+    FIELDS["status: response status<br/>type: body type, else about:blank<br/>code: first codeKeys member, else codeForStatus<br/>title: body title, else status text, else reason phrase<br/>detail, instance: body, if not blank<br/>fieldErrors: errors and invalid-params<br/>correlationId: first correlationIdKeys member, else header<br/>extensions: every other body member"]
+    FIELDS --> P([ApiProblem])
+```
+
+## Title
+
+```mermaid
+flowchart LR
+    T1{"body.title not blank?"} -->|yes| A1([body title])
+    T1 -->|no| T2{"statusText not blank,<br/>not 'OK', not 'Unknown Error'?"}
+    T2 -->|yes| A2([status text])
+    T2 -->|no| T3{"standard reason phrase<br/>for the status?"}
+    T3 -->|yes| A3(["e.g. 'Unprocessable Content'"])
+    T3 -->|no| A4(["'Request failed'"])
+```
+
+HTTP/2 has no status text, and Angular fills in `OK`; that is ignored so a 500 never reads "OK".
+
+## Code
+
+1. The first of `codeKeys` (default `code`, `errorCode`) that is a non-blank string or a number.
+2. Else `codeForStatus(status)`: 400 and 422 `Validation`, 401 `Unauthorized`, 403 `Forbidden`, 404 `NotFound`,
+   409 `Conflict`, 429 `TooManyRequests`, anything else `Unexpected`.
+3. Status 0 is always `Network`.
+
+## Field errors
+
+All three shapes are read, and merged by field name:
+
+| Server sends               | Example                                                         | Becomes                    |
+| -------------------------- | --------------------------------------------------------------- | -------------------------- |
+| ASP.NET Core dictionary    | `"errors": { "Email": ["Taken"] }`                              | `{ Email: ['Taken'] }`     |
+| RFC 9457 array             | `"errors": [{ "pointer": "#/email", "detail": "Taken" }]`       | `{ '#/email': ['Taken'] }` |
+| Array with other names     | `{ "field": "email", "message": "Taken" }` or `name` / `reason` | `{ email: ['Taken'] }`     |
+| Plain strings in the array | `"errors": ["Out of stock"]`                                    | `{ '': ['Out of stock'] }` |
+| RFC 7807                   | `"invalid-params": [{ "name": "email", "reason": "Taken" }]`    | `{ email: ['Taken'] }`     |
+
+Keys are kept as the server sent them; matching to controls normalises them later
+([Put field errors on a form](apply-to-form.md)). Empty messages are dropped.
+
+## Correlation id
+
+The body wins (the id the server logged), from `correlationIdKeys` (default `correlationId`, `traceId`, `requestId`).
+Otherwise the first header in `correlationIdHeaders` (default `X-Correlation-ID`, `X-Request-ID`), which covers
+responses written by a gateway rather than your app.
+
+---
+
+<!-- nav -->
+
+- Previous: [Intercept a failed request](intercept-failure.md)
+- [Documentation home](../README.md)
+- Next: [Read a problem in a component](read-problem.md)
