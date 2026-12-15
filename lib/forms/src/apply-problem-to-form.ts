@@ -1,13 +1,6 @@
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { ApiProblem, normaliseFieldPath } from '@masonlab/ng-problem-details';
-
-/** Options for {@link applyProblemToForm}. */
-export interface ApplyProblemOptions {
-  /** The key the messages are set under in each control's `errors`. Default `server`. */
-  readonly errorKey?: string;
-  /** Mark each control that got an error as touched, so templates that wait for `touched` show it. Default true. */
-  readonly markAsTouched?: boolean;
-}
+import { ApplyProblemOptions } from './apply-problem-options';
 
 /**
  * Puts a problem's field errors on the matching controls of a reactive form, as `{ server: ['message', ...] }`.

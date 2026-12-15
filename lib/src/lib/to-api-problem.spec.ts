@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { ApiError, ApiProblem, fieldErrorsFor, normaliseFieldPath, problemOf, toApiProblem } from './problem';
+import { ApiError, ApiProblem, fieldErrorsFor, normaliseFieldPath, problemOf, toApiProblem } from '../public-api';
 
 function failure(
   status: number,

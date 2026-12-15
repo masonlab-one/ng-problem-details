@@ -3,8 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { problemDetailsInterceptor, ProblemDetailsInterceptorOptions } from './interceptor';
-import { ApiError } from './problem';
+import { problemDetailsInterceptor } from './problem-details-interceptor';
+import { ProblemDetailsInterceptorOptions } from './problem-details-interceptor-options';
+import { ApiError } from './api-error';
 
 function setUp(options?: ProblemDetailsInterceptorOptions): { http: HttpClient; backend: HttpTestingController } {
   TestBed.resetTestingModule();
