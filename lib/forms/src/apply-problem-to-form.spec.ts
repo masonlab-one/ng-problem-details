@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { toApiProblem } from '@masonlab/ng-problem-details';
-import { applyProblemToForm } from './apply-problem';
+import { applyProblemToForm } from './apply-problem-to-form';
 
 function problemWith(errors: unknown) {
   return toApiProblem(new HttpErrorResponse({ status: 400, error: { title: 'Invalid', errors } }));

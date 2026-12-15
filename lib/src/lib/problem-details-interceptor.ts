@@ -1,15 +1,9 @@
-import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, from, switchMap, throwError } from 'rxjs';
-import { ApiError, ProblemOptions, toApiProblem } from './problem';
-
-/** Options for {@link problemDetailsInterceptor}. */
-export interface ProblemDetailsInterceptorOptions extends ProblemOptions {
-  /**
-   * Which requests to handle. Default: every request. Narrow it to your own API (for example
-   * `request => request.url.startsWith('/api/')`) so third-party calls keep their raw `HttpErrorResponse`.
-   */
-  readonly handles?: (request: HttpRequest<unknown>) => boolean;
-}
+import { ApiError } from './api-error';
+import { ProblemOptions } from './problem-options';
+import { toApiProblem } from './to-api-problem';
+import { ProblemDetailsInterceptorOptions } from './problem-details-interceptor-options';
 
 /**
  * An interceptor that turns every failed call it handles into an {@link ApiError}, so a feature reads `error.problem`
