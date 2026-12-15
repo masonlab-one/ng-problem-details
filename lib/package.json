@@ -1,0 +1,48 @@
+{
+  "name": "@masonlab/ng-problem-details",
+  "version": "0.1.0",
+  "description": "RFC 9457 problem details for Angular: one typed error for every failed HTTP call, field errors on your forms.",
+  "keywords": [
+    "angular",
+    "problem-details",
+    "rfc9457",
+    "rfc7807",
+    "http",
+    "error-handling",
+    "interceptor",
+    "validation",
+    "reactive-forms",
+    "aspnetcore"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "author": "MasonLab",
+  "homepage": "https://github.com/masonlab-one/ng-problem-details#readme",
+  "bugs": "https://github.com/masonlab-one/ng-problem-details/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masonlab-one/ng-problem-details.git"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.0.0 <23.0.0",
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "@angular/forms": ">=20.0.0 <23.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/forms": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./forms": "./forms/src/public-api.ts"
+  }
+}
