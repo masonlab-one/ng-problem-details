@@ -36,17 +36,17 @@ flowchart LR
 
 ## Exports
 
-| Export | Entry point | Role |
-| --- | --- | --- |
-| `problemDetailsInterceptor(options)` | main | Functional interceptor that turns failed responses into `ApiError`. |
-| `toApiProblem(response, options)` | main | Builds an `ApiProblem` from any `HttpErrorResponse`. |
-| `problemOf(error, options)` | main | Gets the `ApiProblem` from an `ApiError`, an `HttpErrorResponse`, or returns `undefined`. |
-| `fieldErrorsFor(problem, field)` | main | Messages for one field, whatever path style the server used. |
-| `normaliseFieldPath(field)` | main | Turns any field path into `a.b.0.c` form, lower case. |
-| `codeForStatus(status)` | main | The default status-to-code table. |
-| `isProblemDetails(value)` | main | Type guard for a problem-details-like object. |
-| `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions` | main | Types. |
-| `applyProblemToForm(form, problem, options)` | forms | Puts field errors on matching controls and returns the rest. |
+| Export                                                       | Entry point | Role                                                                                      |
+| ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------------- |
+| `problemDetailsInterceptor(options)`                         | main        | Functional interceptor that turns failed responses into `ApiError`.                       |
+| `toApiProblem(response, options)`                            | main        | Builds an `ApiProblem` from any `HttpErrorResponse`.                                      |
+| `problemOf(error, options)`                                  | main        | Gets the `ApiProblem` from an `ApiError`, an `HttpErrorResponse`, or returns `undefined`. |
+| `fieldErrorsFor(problem, field)`                             | main        | Messages for one field, whatever path style the server used.                              |
+| `normaliseFieldPath(field)`                                  | main        | Turns any field path into `a.b.0.c` form, lower case.                                     |
+| `codeForStatus(status)`                                      | main        | The default status-to-code table.                                                         |
+| `isProblemDetails(value)`                                    | main        | Type guard for a problem-details-like object.                                             |
+| `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions` | main        | Types.                                                                                    |
+| `applyProblemToForm(form, problem, options)`                 | forms       | Puts field errors on matching controls and returns the rest.                              |
 
 ## Design rules
 
@@ -59,6 +59,7 @@ flowchart LR
 ---
 
 <!-- nav -->
+
 - Previous: [Put field errors on a form](flows/apply-to-form.md)
 - [Documentation home](README.md)
 - Next: [Release a version](flows/release.md)

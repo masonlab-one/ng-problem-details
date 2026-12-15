@@ -40,7 +40,9 @@ The server answers 400 with problem details, or the user is offline. Either way 
 
 ```ts
 const problem = problemOf(error);
-if (problem?.code === 'Network') { /* offline banner */ }
+if (problem?.code === 'Network') {
+  /* offline banner */
+}
 ```
 
 Details: [Read a problem in a component](flows/read-problem.md).
@@ -74,5 +76,6 @@ How field paths are matched to controls: [Put field errors on a form](flows/appl
 ---
 
 <!-- nav -->
+
 - [Documentation home](README.md)
 - Next: [Intercept a failed request](flows/intercept-failure.md)

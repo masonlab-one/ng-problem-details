@@ -64,16 +64,17 @@ throws: an unreadable body becomes an empty string, and then a problem built fro
 
 ## What the error carries
 
-| Member | Value |
-| --- | --- |
-| `error.problem` | The [normalised problem](normalise-problem.md). |
+| Member           | Value                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `error.problem`  | The [normalised problem](normalise-problem.md).                                     |
 | `error.response` | The `HttpErrorResponse`, with the body parsed when it was a blob, buffer or string. |
-| `error.message` | The problem's `detail`, else its `title`. |
-| `error.name` | `ApiError`. |
+| `error.message`  | The problem's `detail`, else its `title`.                                           |
+| `error.name`     | `ApiError`.                                                                         |
 
 ---
 
 <!-- nav -->
+
 - Previous: [Getting started](../getting-started.md)
 - [Documentation home](../README.md)
 - Next: [Normalise a problem](normalise-problem.md)

@@ -45,13 +45,13 @@ HTTP/2 has no status text, and Angular fills in `OK`; that is ignored so a 500 n
 
 All three shapes are read, and merged by field name:
 
-| Server sends | Example | Becomes |
-| --- | --- | --- |
-| ASP.NET Core dictionary | `"errors": { "Email": ["Taken"] }` | `{ Email: ['Taken'] }` |
-| RFC 9457 array | `"errors": [{ "pointer": "#/email", "detail": "Taken" }]` | `{ '#/email': ['Taken'] }` |
-| Array with other names | `{ "field": "email", "message": "Taken" }` or `name` / `reason` | `{ email: ['Taken'] }` |
-| Plain strings in the array | `"errors": ["Out of stock"]` | `{ '': ['Out of stock'] }` |
-| RFC 7807 | `"invalid-params": [{ "name": "email", "reason": "Taken" }]` | `{ email: ['Taken'] }` |
+| Server sends               | Example                                                         | Becomes                    |
+| -------------------------- | --------------------------------------------------------------- | -------------------------- |
+| ASP.NET Core dictionary    | `"errors": { "Email": ["Taken"] }`                              | `{ Email: ['Taken'] }`     |
+| RFC 9457 array             | `"errors": [{ "pointer": "#/email", "detail": "Taken" }]`       | `{ '#/email': ['Taken'] }` |
+| Array with other names     | `{ "field": "email", "message": "Taken" }` or `name` / `reason` | `{ email: ['Taken'] }`     |
+| Plain strings in the array | `"errors": ["Out of stock"]`                                    | `{ '': ['Out of stock'] }` |
+| RFC 7807                   | `"invalid-params": [{ "name": "email", "reason": "Taken" }]`    | `{ email: ['Taken'] }`     |
 
 Keys are kept as the server sent them; matching to controls normalises them later
 ([Put field errors on a form](apply-to-form.md)). Empty messages are dropped.
@@ -65,6 +65,7 @@ responses written by a gateway rather than your app.
 ---
 
 <!-- nav -->
+
 - Previous: [Intercept a failed request](intercept-failure.md)
 - [Documentation home](../README.md)
 - Next: [Read a problem in a component](read-problem.md)

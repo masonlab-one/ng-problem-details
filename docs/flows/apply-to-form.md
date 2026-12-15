@@ -42,13 +42,13 @@ sequenceDiagram
 
 `normaliseFieldPath` brings every style to one form:
 
-| Server field | Normalised | Finds |
-| --- | --- | --- |
-| `Lines[1].Quantity` | `lines.1.quantity` | `form.controls.lines.at(1).controls.quantity` |
-| `#/lines/1/quantity` | `lines.1.quantity` | same |
-| `/lines/1/quantity` | `lines.1.quantity` | same |
-| `$.lines[1].quantity` | `lines.1.quantity` | same |
-| `Email` | `email` | `form.controls.email` |
+| Server field          | Normalised         | Finds                                         |
+| --------------------- | ------------------ | --------------------------------------------- |
+| `Lines[1].Quantity`   | `lines.1.quantity` | `form.controls.lines.at(1).controls.quantity` |
+| `#/lines/1/quantity`  | `lines.1.quantity` | same                                          |
+| `/lines/1/quantity`   | `lines.1.quantity` | same                                          |
+| `$.lines[1].quantity` | `lines.1.quantity` | same                                          |
+| `Email`               | `email`            | `form.controls.email`                         |
 
 Then the path is walked segment by segment: in a `FormGroup` the control name is matched ignoring case; in a
 `FormArray` the segment must be a number. Anything else stops the walk and the messages go to the summary.
@@ -69,6 +69,7 @@ Then the path is walked segment by segment: in a `FormGroup` the control name is
 ---
 
 <!-- nav -->
+
 - Previous: [Read a problem in a component](read-problem.md)
 - [Documentation home](../README.md)
 - Next: [Architecture](../architecture.md)

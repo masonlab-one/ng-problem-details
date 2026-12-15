@@ -9,19 +9,17 @@ has the short pitch and quick reference.
 New to the package? Read [Getting started](getting-started.md) first. It walks the whole journey and links each
 step to its flow page; every page ends with links to the previous and next page in this order.
 
-| Step | Page | What it covers |
-| --- | --- | --- |
-| 1 | [Getting started](getting-started.md) | Start here: install to first end-to-end use, one step at a time, with links to each flow. |
-| 2 | [Intercept a failed request](flows/intercept-failure.md) | `problemDetailsInterceptor`: from `HttpErrorResponse` to `ApiError`, including blobs and text. |
-| 3 | [Normalise a problem](flows/normalise-problem.md) | `toApiProblem`: status, code, title, field errors, correlation id. |
-| 4 | [Read a problem in a component](flows/read-problem.md) | `problemOf`, `fieldErrorsFor` and branching on `code`. |
-| 5 | [Put field errors on a form](flows/apply-to-form.md) | `applyProblemToForm`: matching field paths to controls. |
-| 6 | [Architecture](architecture.md) | The two entry points and how they depend on each other. |
-| 7 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on npm. |
+| Step | Page                                                     | What it covers                                                                                 |
+| ---- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1    | [Getting started](getting-started.md)                    | Start here: install to first end-to-end use, one step at a time, with links to each flow.      |
+| 2    | [Intercept a failed request](flows/intercept-failure.md) | `problemDetailsInterceptor`: from `HttpErrorResponse` to `ApiError`, including blobs and text. |
+| 3    | [Normalise a problem](flows/normalise-problem.md)        | `toApiProblem`: status, code, title, field errors, correlation id.                             |
+| 4    | [Read a problem in a component](flows/read-problem.md)   | `problemOf`, `fieldErrorsFor` and branching on `code`.                                         |
+| 5    | [Put field errors on a form](flows/apply-to-form.md)     | `applyProblemToForm`: matching field paths to controls.                                        |
+| 6    | [Architecture](architecture.md)                          | The two entry points and how they depend on each other.                                        |
+| 7    | [Release a version](flows/release.md)                    | How a tag on `main` becomes a package on npm.                                                  |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/ng-problem-details#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **Problem details:** an error body as defined by RFC 9457 (and RFC 7807 before it): `type`, `title`, `status`,
   `detail`, `instance`, plus extension members.
