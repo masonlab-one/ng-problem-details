@@ -5,6 +5,11 @@ _Step 1 of 7 in the [reading order](README.md#reading-order)._
 Start here. This page takes an Angular app from install to server validation messages shown on a form, and links each
 step to the page that explains it in depth. Read it top to bottom once; then use the flow pages as reference.
 
+## Requirements
+
+- Angular 20, 21 or 22, with `provideHttpClient` and RxJS 7.4 or later.
+- `@angular/forms` only if you use the forms entry point.
+
 ## The journey
 
 ```mermaid
@@ -70,8 +75,7 @@ How field paths are matched to controls: [Put field errors on a form](flows/appl
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Shipping a change to the package itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 

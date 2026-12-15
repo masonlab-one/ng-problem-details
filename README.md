@@ -7,6 +7,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/@masonlab/ng-problem-details?label=downloads)](https://www.npmjs.com/package/@masonlab/ng-problem-details)
 [![Angular](https://img.shields.io/badge/Angular-20%20%7C%2021%20%7C%2022-dd0031)](https://angular.dev/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/ng-problem-details#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/ng-problem-details/)
 
 One typed error for every failed HTTP call in an Angular app, read from
 [RFC 9457 problem details](https://www.rfc-editor.org/rfc/rfc9457) (and RFC 7807 before it), with the server's

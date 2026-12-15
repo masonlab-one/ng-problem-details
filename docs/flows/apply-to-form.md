@@ -72,4 +72,4 @@ Then the path is walked segment by segment: in a `FormGroup` the control name is
 
 - Previous: [Read a problem in a component](read-problem.md)
 - [Documentation home](../README.md)
-- Next: [Architecture](../architecture.md)
+- Next: [API reference](../reference.md)

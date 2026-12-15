@@ -38,6 +38,8 @@ then restore `package.json` and `package-lock.json` with git.
 
 ## Releasing (maintainers)
 
+The full release flow, with the checks each step runs, is in [RELEASING.md](https://github.com/masonlab-one/ng-problem-details/blob/main/RELEASING.md).
+
 1. Set the new version in `lib/package.json`.
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date, and add a fresh `[Unreleased]` section.
 3. Merge to `main`, then create a release with the tag `vX.Y.Z` on `main` (it must match `lib/package.json`). The
