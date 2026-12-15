@@ -5,6 +5,70 @@ _Step 2 of 7 in the [reading order](../README.md#reading-order)._
 `problemDetailsInterceptor(options)` returns a functional `HttpInterceptorFn`. For the requests it handles, every
 `HttpErrorResponse` becomes an `ApiError` whose `problem` is the normalised `ApiProblem`.
 
+## Example
+
+`app.config.ts` for a standalone Angular app: only calls to your own API are handled, and the interceptor runs first so
+it sees each failure after the others had their chance.
+
+```ts
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { HttpInterceptorFn, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { problemDetailsInterceptor } from '@masonlab/ng-problem-details';
+
+// Your own interceptors, shown so the order is clear.
+const authInterceptor: HttpInterceptorFn = (request, next) =>
+  next(request.clone({ setHeaders: { Authorization: 'Bearer <token>' } }));
+const retryInterceptor: HttpInterceptorFn = (request, next) => next(request);
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZonelessChangeDetection(),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([
+        problemDetailsInterceptor({
+          handles: (request) => request.url.startsWith('/api/'), // third-party calls keep their HttpErrorResponse
+          correlationIdHeaders: ['x-correlation-id', 'traceparent'],
+          networkProblem: { title: 'You appear to be offline', detail: 'Check your connection and try again.' },
+        }),
+        authInterceptor,
+        retryInterceptor,
+      ]),
+    ),
+  ],
+};
+```
+
+Every failed `/api/` call now errors with an `ApiError`:
+
+```ts
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, EMPTY, Observable } from 'rxjs';
+import { ApiError } from '@masonlab/ng-problem-details';
+
+export interface Customer {
+  readonly id: string;
+  readonly name: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class CustomersApi {
+  private readonly http = inject(HttpClient);
+
+  load(id: string): Observable<Customer> {
+    return this.http.get<Customer>(`/api/customers/${id}`).pipe(
+      catchError((error: unknown) => {
+        if (error instanceof ApiError && error.problem.code === 'NotFound') {
+          return EMPTY; // treat a missing customer as "nothing to show"
+        }
+        throw error;
+      }),
+    );
+  }
+}
+```
+
 ## Flow
 
 ```mermaid

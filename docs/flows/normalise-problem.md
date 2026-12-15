@@ -5,6 +5,51 @@ _Step 3 of 7 in the [reading order](../README.md#reading-order)._
 `toApiProblem(response, options)` reads any `HttpErrorResponse` and returns one `ApiProblem`. The interceptor and
 `problemOf` both use it.
 
+## Example
+
+What `toApiProblem` returns for three typical server answers. This runs as a plain test, with no Angular app.
+
+```ts
+import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { toApiProblem } from '@masonlab/ng-problem-details';
+
+// 1. ASP.NET Core ValidationProblemDetails
+const validation = new HttpErrorResponse({
+  status: 400,
+  url: '/api/customers',
+  headers: new HttpHeaders({ 'x-correlation-id': 'req-7f3a' }),
+  error: {
+    type: 'https://tools.ietf.org/html/rfc9110#section-15.5.1',
+    title: 'One or more validation errors occurred.',
+    status: 400,
+    errors: { Email: ['Email is required.'], 'Address.City': ['City is too long.'] },
+  },
+});
+
+// 2. A problem with your own error code
+const taken = new HttpErrorResponse({
+  status: 409,
+  error: { title: 'Email already used', status: 409, code: 'Customer.EmailTaken', traceId: '00-4bf9-01' },
+});
+
+// 3. No server answer at all (offline, CORS, DNS)
+const offline = new HttpErrorResponse({ status: 0, error: new ProgressEvent('error') });
+
+for (const response of [validation, taken, offline]) {
+  const problem = toApiProblem(response);
+  console.log(problem.code, '|', problem.title, '|', JSON.stringify(problem.fieldErrors), '|', problem.correlationId);
+}
+```
+
+Output. Field names keep the server's spelling here; `fieldErrorsFor` and `applyProblemToForm` match them to `email`
+and `address.city`.
+
+```text
+Validation | One or more validation errors occurred. | {"Email":["Email is required."],"Address.City":["City is too long."]} | req-7f3a
+Customer.EmailTaken | Email already used | {} | 00-4bf9-01
+Network | The server could not be reached | {} | undefined
+```
+
 ## Flow
 
 ```mermaid

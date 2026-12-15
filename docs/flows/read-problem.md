@@ -2,6 +2,74 @@
 
 _Step 4 of 7 in the [reading order](../README.md#reading-order)._
 
+## Example
+
+A component that saves a customer and turns every failure into the right message. `problemOf` works with or without
+the interceptor.
+
+```ts
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { ApiProblem, fieldErrorsFor, problemOf } from '@masonlab/ng-problem-details';
+
+@Component({
+  selector: 'app-customer-save',
+  template: `
+    <input [value]="email()" (input)="email.set($any($event.target).value)" />
+    @for (message of emailErrors(); track message) {
+      <p class="field-error">{{ message }}</p>
+    }
+    @if (banner(); as text) {
+      <p role="alert">{{ text }}</p>
+    }
+    <button (click)="save()">Save</button>
+  `,
+})
+export class CustomerSaveComponent {
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+
+  readonly email = signal('');
+  readonly emailErrors = signal<readonly string[]>([]);
+  readonly banner = signal<string | undefined>(undefined);
+
+  save(): void {
+    this.http.post('/api/customers', { email: this.email() }).subscribe({
+      next: () => this.banner.set('Saved'),
+      error: (error: unknown) => this.show(problemOf(error)),
+    });
+  }
+
+  private show(problem: ApiProblem | undefined): void {
+    if (!problem) {
+      throw new Error('Not an HTTP failure'); // a bug, not a server answer
+    }
+
+    switch (problem.code) {
+      case 'Network':
+        this.banner.set(problem.title); // offline: offer a retry
+        break;
+      case 'Unauthorized':
+        void this.router.navigate(['/sign-in']);
+        break;
+      case 'Validation':
+        // Server paths like "Email", "$.email" or "/email" all match "email".
+        this.emailErrors.set(fieldErrorsFor(problem, 'email'));
+        break;
+      case 'Customer.EmailTaken': // your API's own code, from the "code" or "errorCode" extension
+        this.emailErrors.set(['That email already has an account.']);
+        break;
+      default:
+        this.banner.set(
+          `${problem.title}${problem.detail ? `: ${problem.detail}` : ''}` +
+            (problem.correlationId ? ` (support reference ${problem.correlationId})` : ''),
+        );
+    }
+  }
+}
+```
+
 ## Getting the problem
 
 ```mermaid
