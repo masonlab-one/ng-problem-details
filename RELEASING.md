@@ -1,6 +1,4 @@
-# Release a version
-
-_Step 7 of 7 in the [reading order](../README.md#reading-order)._
+# Releasing
 
 How a change reaches npm. No token is stored; publishing uses npm trusted publishing and attaches a provenance
 statement that links the package to the workflow run.
@@ -44,10 +42,3 @@ sequenceDiagram
 - The release job refuses tags that are not on `main` or that do not match the package version.
 - The `npm` environment needs a maintainer's approval.
 - A published npm version cannot be reused, even after it is unpublished.
-
----
-
-<!-- nav -->
-
-- Previous: [Architecture](../architecture.md)
-- [Documentation home](../README.md)

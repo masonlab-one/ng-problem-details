@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q '"homepage": "https://docs.masonlab.one/packages/ng-problem-details/"' lib/package.json || { echo "::error::homepage in lib/package.json must be https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/ng-problem-details/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
       - uses: actions/setup-node@v7
         with:
           node-version: 24

@@ -1,8 +1,9 @@
-# Architecture
+# API reference
 
 _Step 6 of 7 in the [reading order](README.md#reading-order)._
 
-The package has two entry points. The main one needs only `@angular/common/http` and RxJS; the forms entry point adds
+Every export of the package and the behaviour you can rely on. The package has two entry points. The main one needs
+only `@angular/common/http` and RxJS; the forms entry point adds
 `@angular/forms`, so apps that never use reactive forms do not pull it in.
 
 ```mermaid
@@ -34,7 +35,7 @@ flowchart LR
     APF --> AP
 ```
 
-## Exports
+## Exports you use
 
 | Export                                                       | Entry point | Role                                                                                      |
 | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------------- |
@@ -48,7 +49,7 @@ flowchart LR
 | `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions` | main        | Types.                                                                                    |
 | `applyProblemToForm(form, problem, options)`                 | forms       | Puts field errors on matching controls and returns the rest.                              |
 
-## Design rules
+## Behaviour you can rely on
 
 - **One shape for every failure.** Components never parse `HttpErrorResponse` themselves.
 - **Never empty.** `title` always has text; offline is a problem (`Network`), not a crash.
@@ -62,4 +63,4 @@ flowchart LR
 
 - Previous: [Put field errors on a form](flows/apply-to-form.md)
 - [Documentation home](README.md)
-- Next: [Release a version](flows/release.md)
+- Next: [Troubleshooting and FAQ](troubleshooting.md)

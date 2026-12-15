@@ -16,8 +16,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 3    | [Normalise a problem](flows/normalise-problem.md)        | `toApiProblem`: status, code, title, field errors, correlation id.                             |
 | 4    | [Read a problem in a component](flows/read-problem.md)   | `problemOf`, `fieldErrorsFor` and branching on `code`.                                         |
 | 5    | [Put field errors on a form](flows/apply-to-form.md)     | `applyProblemToForm`: matching field paths to controls.                                        |
-| 6    | [Architecture](architecture.md)                          | The two entry points and how they depend on each other.                                        |
-| 7    | [Release a version](flows/release.md)                    | How a tag on `main` becomes a package on npm.                                                  |
+| 6    | [API reference](reference.md)                            | Every public type, setting and option in one place, and the behaviour you can rely on.         |
+| 7    | [Troubleshooting and FAQ](troubleshooting.md)            | Fixes for the errors people hit first, and answers to common questions.                        |
 
 ## Terms
 
