@@ -42,7 +42,7 @@ export function toApiProblem(response: HttpErrorResponse, options: ProblemOption
     type: nonEmptyString(body?.type) ?? 'about:blank',
     // Never the `type` URI: a feature comparing codes would silently never match it.
     code: firstString(body, options.codeKeys ?? ['code', 'errorCode']) ?? statusCode(response.status),
-    title: nonEmptyString(body?.title) ?? statusTitle(response),
+    title: nonEmptyString(body?.title) ?? nonEmptyString(options.fallbackTitle) ?? statusTitle(response),
     detail: nonEmptyString(body?.detail),
     instance: nonEmptyString(body?.instance),
     fieldErrors: readFieldErrors(body),
