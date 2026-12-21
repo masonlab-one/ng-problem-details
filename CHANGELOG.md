@@ -6,6 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `ProblemOptions.fallbackTitle`: the title for a problem whose body has none, instead of the status text or the
+  standard reason phrase. A body title still wins; a blank value is ignored.
+
 ### Changed
 - Every source file exports one unit, checked by a new test. No change to the public API.
 

@@ -61,7 +61,7 @@ flowchart TD
     PD -->|no| NB["no body: build from the status"]
     B --> FIELDS
     NB --> FIELDS
-    FIELDS["status: response status<br/>type: body type, else about:blank<br/>code: first codeKeys member, else codeForStatus<br/>title: body title, else status text, else reason phrase<br/>detail, instance: body, if not blank<br/>fieldErrors: errors and invalid-params<br/>correlationId: first correlationIdKeys member, else header<br/>extensions: every other body member"]
+    FIELDS["status: response status<br/>type: body type, else about:blank<br/>code: first codeKeys member, else codeForStatus<br/>title: body title, else fallbackTitle,<br/>else status text, else reason phrase<br/>detail, instance: body, if not blank<br/>fieldErrors: errors and invalid-params<br/>correlationId: first correlationIdKeys member, else header<br/>extensions: every other body member"]
     FIELDS --> P([ApiProblem])
 ```
 
@@ -70,7 +70,9 @@ flowchart TD
 ```mermaid
 flowchart LR
     T1{"body.title not blank?"} -->|yes| A1([body title])
-    T1 -->|no| T2{"statusText not blank,<br/>not 'OK', not 'Unknown Error'?"}
+    T1 -->|no| TF{"fallbackTitle set<br/>and not blank?"}
+    TF -->|yes| AF([fallbackTitle])
+    TF -->|no| T2{"statusText not blank,<br/>not 'OK', not 'Unknown Error'?"}
     T2 -->|yes| A2([status text])
     T2 -->|no| T3{"standard reason phrase<br/>for the status?"}
     T3 -->|yes| A3(["e.g. 'Unprocessable Content'"])
@@ -78,6 +80,13 @@ flowchart LR
 ```
 
 HTTP/2 has no status text, and Angular fills in `OK`; that is ignored so a 500 never reads "OK".
+
+To keep HTTP wording off the page, or to translate it, set `fallbackTitle`: a problem without a body title then reads
+that text instead of the status text or reason phrase.
+
+```ts
+problemDetailsInterceptor({ fallbackTitle: 'Something went wrong' });
+```
 
 ## Code
 

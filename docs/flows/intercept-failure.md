@@ -30,6 +30,7 @@ export const appConfig: ApplicationConfig = {
           handles: (request) => request.url.startsWith('/api/'), // third-party calls keep their HttpErrorResponse
           correlationIdHeaders: ['x-correlation-id', 'traceparent'],
           networkProblem: { title: 'You appear to be offline', detail: 'Check your connection and try again.' },
+          fallbackTitle: 'Something went wrong', // instead of "Not Found" when the body has no title
         }),
         authInterceptor,
         retryInterceptor,

@@ -14,6 +14,11 @@ export interface ProblemOptions {
   readonly codeKeys?: readonly string[];
   /** The code for a problem that arrived without one. Default: see {@link codeForStatus}. */
   readonly codeForStatus?: (status: number) => string;
+  /**
+   * The title for a problem whose body has none, instead of the status text or the standard reason phrase ("Not
+   * Found"). Use it to keep raw HTTP wording off the page or to translate it. A blank value is ignored.
+   */
+  readonly fallbackTitle?: string;
   /** What to show when no response arrived. Override it to translate the text. */
   readonly networkProblem?: { readonly title: string; readonly detail?: string };
 }

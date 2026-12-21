@@ -69,6 +69,7 @@ export interface ProblemOptions {
     readonly codeKeys?: readonly string[];
     readonly correlationIdHeaders?: readonly string[];
     readonly correlationIdKeys?: readonly string[];
+    readonly fallbackTitle?: string;
     readonly networkProblem?: {
         readonly title: string;
         readonly detail?: string;

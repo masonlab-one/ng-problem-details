@@ -164,6 +164,7 @@ options; all are optional.
 | `codeForStatus`        | the table above                              | The code for a problem without one.            |
 | `correlationIdKeys`    | `['correlationId', 'traceId', 'requestId']`  | Body members that carry the correlation id.    |
 | `correlationIdHeaders` | `['X-Correlation-ID', 'X-Request-ID']`       | Headers tried when the body has none.          |
+| `fallbackTitle`        | the status text, else the reason phrase      | The title when the body has none.              |
 | `networkProblem`       | "The server could not be reached" + a detail | The title and detail of the `Network` problem. |
 
 `applyProblemToForm(form, problem, { errorKey: 'server', markAsTouched: true })`.

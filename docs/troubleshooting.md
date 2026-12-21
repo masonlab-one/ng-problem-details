@@ -23,6 +23,11 @@ It no longer does: HTTP/2 has no status text and Angular fills in `OK`, so the p
 standard reason phrase for the status. If you see it, the error was not normalised; use `problemOf(error)`. See
 [Normalise a problem](flows/normalise-problem.md#title).
 
+## The title says "Not Found" or "Bad Gateway"
+
+The body had no title, so the package used the status text or the standard reason phrase. To show your own text
+instead, pass `fallbackTitle`: `problemDetailsInterceptor({ fallbackTitle: 'Something went wrong' })`.
+
 ## My server sends its error code in another property
 
 Codes are read from `code` or `errorCode`. Pass your own list: `problemDetailsInterceptor({ codeKeys: ['reason'] })`.

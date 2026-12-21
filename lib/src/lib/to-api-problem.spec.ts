@@ -91,6 +91,17 @@ describe('toApiProblem', () => {
     );
   });
 
+  it('uses fallbackTitle for a problem without a title, never over the body title', () => {
+    const options = { fallbackTitle: 'Something went wrong' };
+    expect(toApiProblem(failure(502, '<html>Bad gateway</html>', {}, 'Bad Gateway'), options).title).toBe(
+      'Something went wrong',
+    );
+    expect(toApiProblem(failure(404, { title: '  ', code: 'NotFound' }), options).title).toBe('Something went wrong');
+    expect(toApiProblem(failure(400, { title: 'Email is taken' }), options).title).toBe('Email is taken');
+    expect(toApiProblem(failure(500, null, {}, 'OK'), { fallbackTitle: ' ' }).title).toBe('Internal Server Error');
+    expect(toApiProblem(failure(0, null), options).title).toBe('The server could not be reached');
+  });
+
   it('ignores a body that is not a problem', () => {
     const problem = toApiProblem(failure(500, ['not', 'a', 'problem'], {}, 'Internal Server Error'));
     expect(problem).toMatchObject({ code: 'Unexpected', title: 'Internal Server Error', extensions: {} });
