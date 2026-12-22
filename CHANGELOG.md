@@ -43,7 +43,7 @@ All notable changes to this project are recorded here. The format follows
 - Supports Angular 20, 21 and 22; no decorators, no dependencies besides Angular and RxJS. Published with npm
   provenance.
 
-[Unreleased]: https://github.com/masonlab-one/ng-problem-details/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/masonlab-one/ng-problem-details/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/masonlab-one/ng-problem-details/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/masonlab-one/ng-problem-details/releases/tag/v0.1.0
+[Unreleased]: https://github.com/masonlab-one/problem-details/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/masonlab-one/problem-details/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/masonlab-one/problem-details/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/masonlab-one/problem-details/releases/tag/v0.1.0

@@ -15,11 +15,11 @@
   ],
   "license": "MIT OR Apache-2.0",
   "author": "MasonLab",
-  "homepage": "https://docs.masonlab.one/packages/ng-problem-details/",
-  "bugs": "https://github.com/masonlab-one/ng-problem-details/issues",
+  "homepage": "https://docs.masonlab.one/packages/problem-details/",
+  "bugs": "https://github.com/masonlab-one/problem-details/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/masonlab-one/ng-problem-details.git",
+    "url": "git+https://github.com/masonlab-one/problem-details.git",
     "directory": "core"
   },
   "type": "module",

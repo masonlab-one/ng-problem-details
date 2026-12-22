@@ -1,13 +1,13 @@
-<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/ng-problem-details/main/assets/logo.png" alt="MasonLab" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/problem-details/main/assets/logo.png" alt="MasonLab" width="96"></p>
 
 # @masonlab/ng-problem-details
 
-[![CI](https://github.com/masonlab-one/ng-problem-details/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/ng-problem-details/actions/workflows/ci.yml)
+[![CI](https://github.com/masonlab-one/problem-details/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/problem-details/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@masonlab/ng-problem-details?label=npm)](https://www.npmjs.com/package/@masonlab/ng-problem-details)
 [![npm downloads](https://img.shields.io/npm/dm/@masonlab/ng-problem-details?label=downloads)](https://www.npmjs.com/package/@masonlab/ng-problem-details)
 [![Angular](https://img.shields.io/badge/Angular-20%20%7C%2021%20%7C%2022-dd0031)](https://angular.dev/)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/ng-problem-details#licence)
-[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/ng-problem-details/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/problem-details#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/problem-details/)
 
 One typed error for every failed HTTP call in an Angular app, read from
 [RFC 9457 problem details](https://www.rfc-editor.org/rfc/rfc9457) (and RFC 7807 before it), with the server's
@@ -38,7 +38,7 @@ this.http.post('/api/users', form.value).subscribe({
 - Small: besides Angular and RxJS, one dependency, its own framework-free core; no decorators, tree-shakeable,
   standalone and zoneless friendly.
 - **Not only Angular:** the same rules ship as
-  [`@masonlab/problem-details`](https://github.com/masonlab-one/ng-problem-details/tree/main/core#readme) for `fetch`,
+  [`@masonlab/problem-details`](https://github.com/masonlab-one/problem-details/tree/main/core#readme) for `fetch`,
   React, Vue, Svelte, Node.js and any HTTP client, so every client of your API reads its errors the same way.
 
 ## Install
@@ -186,7 +186,7 @@ try {
 }
 ```
 
-See [Use it without Angular](https://docs.masonlab.one/packages/ng-problem-details/flows/any-client/) for `fetch`,
+See [Use it without Angular](https://docs.masonlab.one/packages/problem-details/flows/any-client/) for `fetch`,
 axios and other clients.
 
 ## The server side
@@ -198,15 +198,15 @@ own error codes, add a `code` extension member (for example `problem.Extensions[
 ## Contributing
 
 Issues and pull requests are welcome; see
-[CONTRIBUTING.md](https://github.com/masonlab-one/ng-problem-details/blob/main/CONTRIBUTING.md). Report security issues
-privately, as [SECURITY.md](https://github.com/masonlab-one/ng-problem-details/blob/main/SECURITY.md) explains.
+[CONTRIBUTING.md](https://github.com/masonlab-one/problem-details/blob/main/CONTRIBUTING.md). Report security issues
+privately, as [SECURITY.md](https://github.com/masonlab-one/problem-details/blob/main/SECURITY.md) explains.
 
 ## Licence
 
 Licensed under either of
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/masonlab-one/ng-problem-details/blob/main/LICENSE-APACHE))
-- MIT license ([LICENSE-MIT](https://github.com/masonlab-one/ng-problem-details/blob/main/LICENSE-MIT))
+- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/masonlab-one/problem-details/blob/main/LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](https://github.com/masonlab-one/problem-details/blob/main/LICENSE-MIT))
 
 at your option. Unless you explicitly state otherwise, any contribution you submit for inclusion in this package is
 dual licensed as above, without any additional terms or conditions.

@@ -1,7 +1,7 @@
 # @masonlab/ng-problem-details documentation
 
 How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/ng-problem-details#readme)
+[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/problem-details#readme)
 has the short pitch and quick reference.
 
 ## Reading order
