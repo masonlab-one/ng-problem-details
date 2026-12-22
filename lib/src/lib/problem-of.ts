@@ -1,15 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ApiProblem } from './api-problem';
-import { ApiError } from './api-error';
-import { ProblemOptions } from './problem-options';
+import { ApiProblem, ProblemError, ProblemOptions } from '@masonlab/problem-details';
 import { toApiProblem } from './to-api-problem';
 
 /**
- * The problem behind an error (an {@link ApiError}, or a raw `HttpErrorResponse` when the interceptor is not in use),
- * or undefined when it is not an HTTP failure. Handy for a resource's `error()` or a `catchError`.
+ * The problem behind an error (an {@link ApiError} or any other `ProblemError`, or a raw `HttpErrorResponse` when the
+ * interceptor is not in use), or undefined when it is not an HTTP failure. Handy for a resource's `error()` or a
+ * `catchError`.
  */
 export function problemOf(error: unknown, options?: ProblemOptions): ApiProblem | undefined {
-  if (error instanceof ApiError) {
+  if (error instanceof ProblemError) {
     return error.problem;
   }
   return error instanceof HttpErrorResponse ? toApiProblem(error, options) : undefined;

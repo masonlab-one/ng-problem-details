@@ -1,12 +1,14 @@
 export * from './lib/api-error';
-export * from './lib/api-problem';
-export * from './lib/code-for-status';
-export * from './lib/field-errors-for';
-export * from './lib/is-problem-details';
-export * from './lib/normalise-field-path';
-export * from './lib/problem-details';
 export * from './lib/problem-details-interceptor';
 export * from './lib/problem-details-interceptor-options';
 export * from './lib/problem-of';
-export * from './lib/problem-options';
 export * from './lib/to-api-problem';
+// The framework-free core, re-exported so Angular apps import everything from one place.
+export {
+  codeForStatus,
+  fieldErrorsFor,
+  isProblemDetails,
+  normaliseFieldPath,
+  ProblemError,
+} from '@masonlab/problem-details';
+export type { ApiProblem, ProblemDetails, ProblemOptions } from '@masonlab/problem-details';

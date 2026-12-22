@@ -1,6 +1,6 @@
 # Intercept a failed request
 
-_Step 2 of 7 in the [reading order](../README.md#reading-order)._
+_Step 2 of 8 in the [reading order](../README.md#reading-order)._
 
 `problemDetailsInterceptor(options)` returns a functional `HttpInterceptorFn`. For the requests it handles, every
 `HttpErrorResponse` becomes an `ApiError` whose `problem` is the normalised `ApiProblem`.

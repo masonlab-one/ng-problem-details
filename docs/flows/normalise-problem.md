@@ -1,6 +1,6 @@
 # Normalise a problem
 
-_Step 3 of 7 in the [reading order](../README.md#reading-order)._
+_Step 3 of 8 in the [reading order](../README.md#reading-order)._
 
 `toApiProblem(response, options)` reads any `HttpErrorResponse` and returns one `ApiProblem`. The interceptor and
 `problemOf` both use it.

@@ -16,14 +16,17 @@ step to its flow page; every page ends with links to the previous and next page 
 | 3    | [Normalise a problem](flows/normalise-problem.md)        | `toApiProblem`: status, code, title, field errors, correlation id.                             |
 | 4    | [Read a problem in a component](flows/read-problem.md)   | `problemOf`, `fieldErrorsFor` and branching on `code`.                                         |
 | 5    | [Put field errors on a form](flows/apply-to-form.md)     | `applyProblemToForm`: matching field paths to controls.                                        |
-| 6    | [API reference](reference.md)                            | Every public type, setting and option in one place, and the behaviour you can rely on.         |
-| 7    | [Troubleshooting and FAQ](troubleshooting.md)            | Fixes for the errors people hit first, and answers to common questions.                        |
+| 6    | [Use it without Angular](flows/any-client.md)            | `@masonlab/problem-details`: the same problems from `fetch`, React, Vue, Node or any client.   |
+| 7    | [API reference](reference.md)                            | Every public type, setting and option in one place, and the behaviour you can rely on.         |
+| 8    | [Troubleshooting and FAQ](troubleshooting.md)            | Fixes for the errors people hit first, and answers to common questions.                        |
 
 ## Terms
 
 - **Problem details:** an error body as defined by RFC 9457 (and RFC 7807 before it): `type`, `title`, `status`,
   `detail`, `instance`, plus extension members.
 - **`ApiProblem`:** this library's normalised shape, the same for every failure.
-- **`ApiError`:** the `Error` the interceptor throws, carrying the `ApiProblem` and the original response.
+- **`ApiError`:** the `Error` the interceptor throws, carrying the `ApiProblem` and the original response. It extends
+  `ProblemError`, the core package's error.
+- **Core:** `@masonlab/problem-details`, the framework-free package the Angular one is built on.
 - **Code:** a stable string to branch on (`Validation`, `Network`, or your server's own such as `Email.Taken`).
 - **Field path:** how a server names a field: `Lines[1].Quantity`, `#/lines/1/quantity` or `lines.1.quantity`.

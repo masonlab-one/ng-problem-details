@@ -16,7 +16,8 @@
     "declaration": true,
     "paths": {
       "@masonlab/ng-problem-details": ["./lib/src/public-api.ts"],
-      "@masonlab/ng-problem-details/forms": ["./lib/forms/src/public-api.ts"]
+      "@masonlab/ng-problem-details/forms": ["./lib/forms/src/public-api.ts"],
+      "@masonlab/problem-details": ["./core/src/public-api.ts"]
     },
     "types": ["vitest/globals", "node"]
   },
@@ -24,5 +25,5 @@
     "strictTemplates": true,
     "strictInjectionParameters": true
   },
-  "include": ["lib/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+  "include": ["lib/**/*.ts", "core/src/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
 }

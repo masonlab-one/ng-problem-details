@@ -1,6 +1,6 @@
 # Getting started
 
-_Step 1 of 7 in the [reading order](README.md#reading-order)._
+_Step 1 of 8 in the [reading order](README.md#reading-order)._
 
 Start here. This page takes an Angular app from install to server validation messages shown on a form, and links each
 step to the page that explains it in depth. Read it top to bottom once; then use the flow pages as reference.

@@ -1,6 +1,6 @@
 # Read a problem in a component
 
-_Step 4 of 7 in the [reading order](../README.md#reading-order)._
+_Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
 ## Example
 

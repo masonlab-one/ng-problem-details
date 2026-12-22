@@ -1,5 +1,5 @@
 import { HttpRequest } from '@angular/common/http';
-import { ProblemOptions } from './problem-options';
+import type { ProblemOptions } from '@masonlab/problem-details';
 
 /** Options for {@link problemDetailsInterceptor}. */
 export interface ProblemDetailsInterceptorOptions extends ProblemOptions {

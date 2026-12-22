@@ -2,19 +2,23 @@
   "name": "ng-problem-details",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "core"
+  ],
   "engines": {
     "node": ">=22.14.0"
   },
   "scripts": {
-    "build": "ng build",
+    "build:core": "npm run build -w core",
+    "build": "npm run build:core && ng build",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.spec.json --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint:package": "publint dist --strict && attw --pack dist --profile esm-only",
+    "lint:package": "publint dist --strict && attw --pack dist --profile esm-only && npm run lint:package -w core",
     "lint": "eslint .",
-    "api": "api-extractor run -c api-extractor.ng-problem-details.json && api-extractor run -c api-extractor.ng-problem-details-forms.json",
-    "api:update": "api-extractor run --local -c api-extractor.ng-problem-details.json && api-extractor run --local -c api-extractor.ng-problem-details-forms.json"
+    "api": "api-extractor run -c api-extractor.ng-problem-details.json && api-extractor run -c api-extractor.ng-problem-details-forms.json && npm run api -w core",
+    "api:update": "api-extractor run --local -c api-extractor.ng-problem-details.json && api-extractor run --local -c api-extractor.ng-problem-details-forms.json && npm run api:update -w core"
   },
   "devDependencies": {
     "@angular/build": "22.3.1",

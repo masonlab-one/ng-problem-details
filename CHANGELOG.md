@@ -6,6 +6,19 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+### Changed
+- Built on the new framework-free core, [`@masonlab/problem-details`](https://www.npmjs.com/package/@masonlab/problem-details),
+  which it installs as a dependency. The normalising rules moved there unchanged, so `toApiProblem`, `problemOf` and
+  the interceptor return the same problems as before.
+- `ApiError` now extends the core's `ProblemError`, so code shared with non-Angular clients can catch both the same
+  way. `error.problem`, `error.response` and the message are unchanged.
+- `problemOf` also reads any other `ProblemError`.
+
+### Added
+- Re-exports `ProblemError` from the core.
+
 ## [0.1.1] - 2026-12-21
 
 ### Added
@@ -30,6 +43,7 @@ All notable changes to this project are recorded here. The format follows
 - Supports Angular 20, 21 and 22; no decorators, no dependencies besides Angular and RxJS. Published with npm
   provenance.
 
-[Unreleased]: https://github.com/masonlab-one/ng-problem-details/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/masonlab-one/ng-problem-details/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/masonlab-one/ng-problem-details/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/masonlab-one/ng-problem-details/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/masonlab-one/ng-problem-details/releases/tag/v0.1.0

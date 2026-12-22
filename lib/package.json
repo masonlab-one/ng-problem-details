@@ -1,6 +1,6 @@
 {
   "name": "@masonlab/ng-problem-details",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "RFC 9457 problem details for Angular: one typed error for every failed HTTP call, field errors on your forms.",
   "keywords": [
     "angular",
@@ -34,6 +34,7 @@
     }
   },
   "dependencies": {
+    "@masonlab/problem-details": "^0.1.0",
     "tslib": "^2.3.0"
   },
   "sideEffects": false,

@@ -5,6 +5,7 @@
 ```ts
 
 import { AbstractControl } from '@angular/forms';
+import { ApiProblem } from '@masonlab/problem-details';
 
 // @public
 export interface ApplyProblemOptions {

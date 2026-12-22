@@ -1,0 +1,53 @@
+{
+  "name": "@masonlab/problem-details",
+  "version": "0.1.0",
+  "description": "RFC 9457 problem details for any JavaScript client: one normalised error for every failed HTTP call, with field errors, codes and correlation ids. Works with fetch, React, Vue, Svelte, Node and any HTTP client.",
+  "keywords": [
+    "problem-details",
+    "rfc9457",
+    "rfc7807",
+    "http",
+    "fetch",
+    "error-handling",
+    "validation",
+    "api-client",
+    "aspnetcore"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "author": "MasonLab",
+  "homepage": "https://docs.masonlab.one/packages/ng-problem-details/",
+  "bugs": "https://github.com/masonlab-one/ng-problem-details/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masonlab-one/ng-problem-details.git",
+    "directory": "core"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "default": "./dist/public-api.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "api": "api-extractor run -c api-extractor.json",
+    "api:update": "api-extractor run --local -c api-extractor.json",
+    "lint:package": "publint --strict && attw --pack . --profile esm-only",
+    "prepack": "node scripts/copy-licences.mjs"
+  }
+}

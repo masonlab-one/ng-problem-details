@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, from, switchMap, throwError } from 'rxjs';
 import { ApiError } from './api-error';
-import { ProblemOptions } from './problem-options';
+import { parseProblemBody, ProblemOptions } from '@masonlab/problem-details';
 import { toApiProblem } from './to-api-problem';
 import { ProblemDetailsInterceptorOptions } from './problem-details-interceptor-options';
 
@@ -26,11 +26,11 @@ export function problemDetailsInterceptor(options: ProblemDetailsInterceptorOpti
         const body: unknown = error.error;
         if (body instanceof Blob || body instanceof ArrayBuffer) {
           return from(readText(body)).pipe(
-            switchMap((text) => throwError(() => toApiError(withBody(error, parseJson(text)), problemOptions))),
+            switchMap((text) => throwError(() => toApiError(withBody(error, parseProblemBody(text)), problemOptions))),
           );
         }
         if (typeof body === 'string') {
-          return throwError(() => toApiError(withBody(error, parseJson(body)), problemOptions));
+          return throwError(() => toApiError(withBody(error, parseProblemBody(body)), problemOptions));
         }
         return throwError(() => toApiError(error, problemOptions));
       }),
@@ -76,13 +76,5 @@ async function readText(body: Blob | ArrayBuffer): Promise<string> {
     });
   } catch {
     return '';
-  }
-}
-
-function parseJson(text: string): unknown {
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
   }
 }
