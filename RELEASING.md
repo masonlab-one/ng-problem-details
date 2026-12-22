@@ -1,5 +1,15 @@
 # Releasing
 
+This repository ships two npm packages with their own versions and tags:
+
+| Package                                           | Folder  | Tag           | Workflow           | Environment |
+| ------------------------------------------------- | ------- | ------------- | ------------------ | ----------- |
+| `@masonlab/ng-problem-details` (Angular)          | `lib/`  | `vX.Y.Z`      | `release.yml`      | `npm`       |
+| `@masonlab/problem-details` (framework-free core) | `core/` | `core-vX.Y.Z` | `release-core.yml` | `npm`       |
+
+The Angular package depends on the core. When a release of the Angular package needs a new core, release the core
+first and wait until it is on npm.
+
 How a change reaches npm. No token is stored; publishing uses npm trusted publishing and attaches a provenance
 statement that links the package to the workflow run.
 
@@ -42,3 +52,10 @@ sequenceDiagram
 - The release job refuses tags that are not on `main` or that do not match the package version.
 - The `npm` environment needs a maintainer's approval.
 - A published npm version cannot be reused, even after it is unpublished.
+
+## Core package
+
+The same flow, with tag `core-vX.Y.Z` and `release-core.yml`, which publishes `core/`. Before tagging, set the version
+in `core/package.json`, rename `[Unreleased]` in `core/CHANGELOG.md`, and merge that to `main`. The first release
+needs, once, on npm: the package `@masonlab/problem-details` with a trusted publisher for this repository,
+`release-core.yml` and the `npm` environment; and on GitHub, `core-v*` added to the `npm` environment's tag rule.

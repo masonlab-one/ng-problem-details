@@ -1,6 +1,6 @@
 # Put field errors on a form
 
-_Step 5 of 7 in the [reading order](../README.md#reading-order)._
+_Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 `applyProblemToForm(form, problem, options)` (from `@masonlab/ng-problem-details/forms`) puts each server message on
 the matching control and returns the messages that match no control, for a summary.
@@ -141,4 +141,4 @@ Then the path is walked segment by segment: in a `FormGroup` the control name is
 
 - Previous: [Read a problem in a component](read-problem.md)
 - [Documentation home](../README.md)
-- Next: [API reference](../reference.md)
+- Next: [Use it without Angular](any-client.md)

@@ -1,10 +1,10 @@
 # API reference
 
-_Step 6 of 7 in the [reading order](README.md#reading-order)._
+_Step 7 of 8 in the [reading order](README.md#reading-order)._
 
 Every export of the package and the behaviour you can rely on. The package has two entry points. The main one needs
-only `@angular/common/http` and RxJS; the forms entry point adds
-`@angular/forms`, so apps that never use reactive forms do not pull it in.
+only `@angular/common/http`, RxJS and the framework-free core `@masonlab/problem-details`, which it installs; the forms
+entry point adds `@angular/forms`, so apps that never use reactive forms do not pull it in.
 
 ```mermaid
 flowchart LR
@@ -47,6 +47,7 @@ flowchart LR
 | `codeForStatus(status)`                                      | main        | The default status-to-code table.                                                         |
 | `isProblemDetails(value)`                                    | main        | Type guard for a problem-details-like object.                                             |
 | `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions` | main        | Types.                                                                                    |
+| `ProblemError`                                               | main        | The base class of `ApiError`, shared with non-Angular code.                               |
 | `applyProblemToForm(form, problem, options)`                 | forms       | Puts field errors on matching controls and returns the rest.                              |
 
 ## Behaviour you can rely on
@@ -55,12 +56,33 @@ flowchart LR
 - **Never empty.** `title` always has text; offline is a problem (`Network`), not a crash.
 - **Codes, not URIs.** `code` comes from the body or the status; `type` is never used as a code, so comparisons do not
   silently fail.
-- **No dependencies** beyond Angular and RxJS; functional APIs only, tree-shakeable, zoneless friendly.
+- **One small dependency** besides Angular and RxJS: the framework-free core, which holds the normalising rules, so an
+  Angular app and any other client of the same API read problems the same way. Functional APIs only, tree-shakeable,
+  zoneless friendly.
+
+## The framework-free core
+
+`@masonlab/problem-details` works in any JavaScript runtime with `fetch`: browsers, Node.js 18 and later, Deno, Bun,
+React, Vue and Svelte apps. The Angular package re-exports the members marked "both".
+
+| Export                                                 | In Angular package | Role                                                                                     |
+| ------------------------------------------------------ | ------------------ | ---------------------------------------------------------------------------------------- |
+| `createProblemFetch(options)`                          | no                 | A `fetch` that throws `ProblemError` for every failed call; cancelled requests rethrown. |
+| `readProblem(response, options)`                       | no                 | The `ApiProblem` in a failed `fetch` `Response`.                                         |
+| `problemFrom(source, options)`                         | no                 | The `ApiProblem` from any client's status, status text, headers and parsed body.         |
+| `problemOf(error)`                                     | no (Angular's own) | The problem in a `ProblemError`, or `undefined`.                                         |
+| `networkProblem(options)`                              | no                 | The `Network` problem (status 0).                                                        |
+| `parseProblemBody(text)`                               | no                 | A body's text as JSON, or the text.                                                      |
+| `ProblemError`                                         | both               | An `Error` with the `problem`; `ApiError` extends it.                                    |
+| `fieldErrorsFor`, `normaliseFieldPath`                 | both               | As above.                                                                                |
+| `codeForStatus`, `isProblemDetails`                    | both               | As above.                                                                                |
+| `ApiProblem`, `ProblemDetails`, `ProblemOptions`       | both               | Types.                                                                                   |
+| `ProblemSource`, `HeaderReader`, `ProblemFetchOptions` | no                 | Types: the input of `problemFrom`, a header lookup, the options of `createProblemFetch`. |
 
 ---
 
 <!-- nav -->
 
-- Previous: [Put field errors on a form](flows/apply-to-form.md)
+- Previous: [Use it without Angular](flows/any-client.md)
 - [Documentation home](README.md)
 - Next: [Troubleshooting and FAQ](troubleshooting.md)

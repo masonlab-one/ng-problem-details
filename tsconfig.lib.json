@@ -4,7 +4,13 @@
     "outDir": "./out-tsc/lib",
     "declarationMap": false,
     "inlineSources": true,
-    "types": []
+    "types": [],
+    // The core package resolves from node_modules (an npm workspace), built first by `npm run build:core`, so the
+    // Angular build imports it as an external package instead of compiling its sources.
+    "paths": {
+      "@masonlab/ng-problem-details": ["./lib/src/public-api.ts"],
+      "@masonlab/ng-problem-details/forms": ["./lib/forms/src/public-api.ts"]
+    }
   },
   "angularCompilerOptions": {
     "compilationMode": "partial"

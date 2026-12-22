@@ -35,7 +35,11 @@ this.http.post('/api/users', form.value).subscribe({
   you can translate.
 - **Forms:** `applyProblemToForm` puts each message on the matching control (`Lines[1].Quantity`, `#/lines/1/quantity`
   and `lines.1.quantity` all find it) and returns the rest for a summary.
-- Small: no dependencies besides Angular and RxJS, no decorators, tree-shakeable, standalone and zoneless friendly.
+- Small: besides Angular and RxJS, one dependency, its own framework-free core; no decorators, tree-shakeable,
+  standalone and zoneless friendly.
+- **Not only Angular:** the same rules ship as
+  [`@masonlab/problem-details`](https://github.com/masonlab-one/ng-problem-details/tree/main/core#readme) for `fetch`,
+  React, Vue, Svelte, Node.js and any HTTP client, so every client of your API reads its errors the same way.
 
 ## Install
 
@@ -168,6 +172,22 @@ options; all are optional.
 | `networkProblem`       | "The server could not be reached" + a detail | The title and detail of the `Network` problem. |
 
 `applyProblemToForm(form, problem, { errorKey: 'server', markAsTouched: true })`.
+
+## Without Angular
+
+```ts
+import { createProblemFetch, problemOf } from '@masonlab/problem-details';
+
+const api = createProblemFetch();
+try {
+  await api('/api/users', { method: 'POST', body });
+} catch (error) {
+  const problem = problemOf(error); // the same ApiProblem as above
+}
+```
+
+See [Use it without Angular](https://docs.masonlab.one/packages/ng-problem-details/flows/any-client/) for `fetch`,
+axios and other clients.
 
 ## The server side
 

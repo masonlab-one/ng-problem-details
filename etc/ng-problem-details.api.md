@@ -4,53 +4,36 @@
 
 ```ts
 
+import { ApiProblem } from '@masonlab/problem-details';
+import { codeForStatus } from '@masonlab/problem-details';
+import { fieldErrorsFor } from '@masonlab/problem-details';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpInterceptorFn } from '@angular/common/http';
 import { HttpRequest } from '@angular/common/http';
+import { isProblemDetails } from '@masonlab/problem-details';
+import { normaliseFieldPath } from '@masonlab/problem-details';
+import { ProblemDetails } from '@masonlab/problem-details';
+import { ProblemError } from '@masonlab/problem-details';
+import { ProblemOptions } from '@masonlab/problem-details';
 
 // @public
-export class ApiError extends Error {
-    constructor(
-    problem: ApiProblem,
+export class ApiError extends ProblemError {
+    constructor(problem: ApiProblem,
     response?: HttpErrorResponse | undefined);
-    readonly problem: ApiProblem;
     readonly response?: HttpErrorResponse | undefined;
 }
 
-// @public
-export interface ApiProblem {
-    readonly code: string;
-    readonly correlationId?: string;
-    readonly detail?: string;
-    readonly extensions: Readonly<Record<string, unknown>>;
-    readonly fieldErrors: Readonly<Record<string, readonly string[]>>;
-    readonly instance?: string;
-    readonly status: number;
-    readonly title: string;
-    readonly type: string;
-}
+export { ApiProblem }
 
-// @public
-export function codeForStatus(status: number): string;
+export { codeForStatus }
 
-// @public
-export function fieldErrorsFor(problem: ApiProblem | undefined, field: string): readonly string[];
+export { fieldErrorsFor }
 
-// @public
-export function isProblemDetails(value: unknown): value is ProblemDetails;
+export { isProblemDetails }
 
-// @public
-export function normaliseFieldPath(field: string): string;
+export { normaliseFieldPath }
 
-// @public
-export interface ProblemDetails {
-    readonly [extension: string]: unknown;
-    readonly detail?: string;
-    readonly instance?: string;
-    readonly status?: number;
-    readonly title?: string;
-    readonly type?: string;
-}
+export { ProblemDetails }
 
 // @public
 export function problemDetailsInterceptor(options?: ProblemDetailsInterceptorOptions): HttpInterceptorFn;
@@ -60,21 +43,12 @@ export interface ProblemDetailsInterceptorOptions extends ProblemOptions {
     readonly handles?: (request: HttpRequest<unknown>) => boolean;
 }
 
+export { ProblemError }
+
 // @public
 export function problemOf(error: unknown, options?: ProblemOptions): ApiProblem | undefined;
 
-// @public
-export interface ProblemOptions {
-    readonly codeForStatus?: (status: number) => string;
-    readonly codeKeys?: readonly string[];
-    readonly correlationIdHeaders?: readonly string[];
-    readonly correlationIdKeys?: readonly string[];
-    readonly fallbackTitle?: string;
-    readonly networkProblem?: {
-        readonly title: string;
-        readonly detail?: string;
-    };
-}
+export { ProblemOptions }
 
 // @public
 export function toApiProblem(response: HttpErrorResponse, options?: ProblemOptions): ApiProblem;

@@ -1,5 +1,5 @@
-import { ApiProblem } from './api-problem';
-import { normaliseFieldPath } from './normalise-field-path';
+import type { ApiProblem } from './api-problem.js';
+import { normaliseFieldPath } from './normalise-field-path.js';
 
 /**
  * The validation messages for one field, or an empty list. Matching ignores case, a leading `$.`, `#/` or `/`, and

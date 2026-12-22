@@ -15,6 +15,8 @@ jobs:
         run: |
           grep -q '"homepage": "https://docs.masonlab.one/packages/ng-problem-details/"' lib/package.json || { echo "::error::homepage in lib/package.json must be https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
           grep -qF "https://docs.masonlab.one/packages/ng-problem-details/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
+          grep -q '"homepage": "https://docs.masonlab.one/packages/ng-problem-details/"' core/package.json || { echo "::error::homepage in core/package.json must be https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/ng-problem-details/" core/README.md || { echo "::error::core/README.md must link https://docs.masonlab.one/packages/ng-problem-details/"; exit 1; }
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -27,7 +29,14 @@ jobs:
       - run: npm run build
       - run: npm run api
       - run: npm run lint:package
-      - run: mkdir -p artifacts && npm pack ./dist --pack-destination artifacts
+      - run: mkdir -p artifacts && npm pack ./dist --pack-destination artifacts && npm pack -w core --pack-destination artifacts
+      # The core package is ESM with no dependencies: the packed tarball must install and load in plain Node.js.
+      - name: The packed core installs and runs in Node.js
+        run: |
+          consumer="$RUNNER_TEMP/consumer"
+          mkdir -p "$consumer" && cd "$consumer" && npm init -y > /dev/null
+          npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/artifacts/masonlab-problem-details-*.tgz
+          node --input-type=module -e "import { problemFrom } from '@masonlab/problem-details'; const p = problemFrom({ status: 404 }); if (p.code !== 'NotFound') process.exit(1);"
       - uses: actions/upload-artifact@v7
         with:
           name: package
