@@ -1,10 +1,10 @@
-<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/ng-problem-details/main/assets/logo.png" alt="MasonLab" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/problem-details/main/assets/logo.png" alt="MasonLab" width="96"></p>
 
 # @masonlab/problem-details
 
 [![npm](https://img.shields.io/npm/v/@masonlab/problem-details?label=npm)](https://www.npmjs.com/package/@masonlab/problem-details)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/ng-problem-details#licence)
-[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/ng-problem-details/)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/problem-details#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/problem-details/)
 
 One normalised error for every failed HTTP call, read from
 [RFC 9457 problem details](https://www.rfc-editor.org/rfc/rfc9457) (and RFC 7807 before it), in any JavaScript app:
@@ -46,11 +46,11 @@ Node.js 18 and later); `problemFrom` needs nothing.
 
 ## Documentation
 
-[Use it without Angular](https://docs.masonlab.one/packages/ng-problem-details/flows/any-client/) walks through
+[Use it without Angular](https://docs.masonlab.one/packages/problem-details/flows/any-client/) walks through
 `fetch`, other clients and shared code; the
-[API reference](https://docs.masonlab.one/packages/ng-problem-details/reference/) lists every export and option.
+[API reference](https://docs.masonlab.one/packages/problem-details/reference/) lists every export and option.
 
 ## Licence
 
-Licensed under either of [Apache License, Version 2.0](https://github.com/masonlab-one/ng-problem-details/blob/main/LICENSE-APACHE)
-or [MIT license](https://github.com/masonlab-one/ng-problem-details/blob/main/LICENSE-MIT), at your option.
+Licensed under either of [Apache License, Version 2.0](https://github.com/masonlab-one/problem-details/blob/main/LICENSE-APACHE)
+or [MIT license](https://github.com/masonlab-one/problem-details/blob/main/LICENSE-MIT), at your option.

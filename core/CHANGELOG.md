@@ -16,5 +16,5 @@ All notable changes to `@masonlab/problem-details` are recorded here. The format
   requests), `problemOf`, `networkProblem`, `parseProblemBody`, `ProblemError`, and the shared `fieldErrorsFor`,
   `normaliseFieldPath`, `codeForStatus` and `isProblemDetails`.
 
-[Unreleased]: https://github.com/masonlab-one/ng-problem-details/compare/core-v0.1.0...HEAD
-[0.1.0]: https://github.com/masonlab-one/ng-problem-details/releases/tag/core-v0.1.0
+[Unreleased]: https://github.com/masonlab-one/problem-details/compare/core-v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/problem-details/releases/tag/core-v0.1.0
