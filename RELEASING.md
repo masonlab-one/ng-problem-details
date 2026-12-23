@@ -57,6 +57,8 @@ sequenceDiagram
   then runs every check.
 - The `npm` environment asks for a maintainer's approval only after `verify` has passed.
 - A published npm version cannot be reused, even after it is unpublished.
+- After a release is published, the `issues` workflow comments the version on the issues fixed in it and closes them.
+  An issue closes on the release of the package its `area:` label names.
 
 ## Core package
 
