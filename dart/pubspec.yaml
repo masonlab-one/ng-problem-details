@@ -1,0 +1,12 @@
+# The Dart packages of this repository, resolved together as one pub workspace. Not published.
+name: problem_details_workspace
+publish_to: none
+environment:
+  sdk: ^3.8.0
+workspace:
+  - masonlab_problem_details
+  - masonlab_problem_details_http
+  - masonlab_problem_details_dio
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

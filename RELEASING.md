@@ -1,11 +1,14 @@
 # Releasing
 
-This repository ships two npm packages with their own versions and tags:
+This repository ships two npm packages and three Dart packages, with their own versions and tags:
 
-| Package                                           | Folder  | Tag           | Workflow           | Environment |
-| ------------------------------------------------- | ------- | ------------- | ------------------ | ----------- |
-| `@masonlab/ng-problem-details` (Angular)          | `lib/`  | `vX.Y.Z`      | `release.yml`      | `npm`       |
-| `@masonlab/problem-details` (framework-free core) | `core/` | `core-vX.Y.Z` | `release-core.yml` | `npm`       |
+| Package                                           | Folder                                | Tag                                    | Workflow           | Environment |
+| ------------------------------------------------- | ------------------------------------- | -------------------------------------- | ------------------ | ----------- |
+| `@masonlab/ng-problem-details` (Angular)          | `lib/`                                | `vX.Y.Z`                               | `release.yml`      | `npm`       |
+| `@masonlab/problem-details` (framework-free core) | `core/`                               | `core-vX.Y.Z`                          | `release-core.yml` | `npm`       |
+| `masonlab_problem_details` (Dart core)            | `dart/masonlab_problem_details/`      | `masonlab_problem_details-vX.Y.Z`      | `release-dart.yml` | `pub.dev`   |
+| `masonlab_problem_details_http`                   | `dart/masonlab_problem_details_http/` | `masonlab_problem_details_http-vX.Y.Z` | `release-dart.yml` | `pub.dev`   |
+| `masonlab_problem_details_dio`                    | `dart/masonlab_problem_details_dio/`  | `masonlab_problem_details_dio-vX.Y.Z`  | `release-dart.yml` | `pub.dev`   |
 
 The Angular package depends on the core. When a release of the Angular package needs a new core, release the core
 first and wait until it is on npm.
@@ -59,3 +62,21 @@ The same flow, with tag `core-vX.Y.Z` and `release-core.yml`, which publishes `c
 in `core/package.json`, rename `[Unreleased]` in `core/CHANGELOG.md`, and merge that to `main`. The first release
 needs, once, on npm: the package `@masonlab/problem-details` with a trusted publisher for this repository,
 `release-core.yml` and the `npm` environment; and on GitHub, `core-v*` added to the `npm` environment's tag rule.
+
+## Dart packages
+
+The three Dart packages in `dart/` share one version and are released together, core first. Each has its own tag,
+`<package>-vX.Y.Z`, which `release-dart.yml` checks (on `main`, matching that package's `pubspec.yaml` version and
+`CHANGELOG.md` section, all Dart checks green) before the `pub.dev` environment approval publishes it with pub.dev
+automated publishing.
+
+1. Set the same version in the three `pubspec.yaml` files, and raise the core constraint in the http and dio
+   packages when they need the new core.
+2. Rename `[Unreleased]` in the three `CHANGELOG.md` files to the version and date.
+3. Merge to `main`, create the release `masonlab_problem_details-vX.Y.Z`, approve it, and wait until it is on pub.dev.
+4. Create `masonlab_problem_details_http-vX.Y.Z` and `masonlab_problem_details_dio-vX.Y.Z`, and approve both.
+
+The first release needs, once: each package published by hand (`dart pub publish` in its folder) and moved to the
+`masonlab.one` publisher; automated publishing turned on for each on pub.dev with this repository, the tag pattern
+`<package>-v{{version}}` and the environment `pub.dev`; and on GitHub, the `pub.dev` environment with a required
+reviewer and the tag rules `masonlab_problem_details*-v*`.

@@ -2,7 +2,8 @@
 
 ## Supported versions
 
-Only the latest released version on npm gets security fixes. Before 1.0.0, that is the latest 0.x release.
+Only the latest released version of each package (npm, pub.dev) gets security fixes. Before 1.0.0, that is the
+latest 0.x release.
 
 ## Reporting a vulnerability
 
@@ -14,7 +15,8 @@ agree a disclosure date with you.
 
 ## Scope
 
-In scope: the `@masonlab/ng-problem-details` package in this repository.
+In scope: every package in this repository: `@masonlab/ng-problem-details`, `@masonlab/problem-details`,
+`masonlab_problem_details`, `masonlab_problem_details_http` and `masonlab_problem_details_dio`.
 
 ## Showing problems to users
 

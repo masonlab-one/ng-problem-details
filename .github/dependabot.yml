@@ -16,6 +16,14 @@ updates:
       # Type definitions follow the Node.js major CI and releases run on (24), so newer-Node APIs can't slip in.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+  # The Dart pub workspace: the three packages in dart/ share one resolution..
+  - package-ecosystem: pub
+    directory: /dart
+    schedule:
+      interval: weekly
+    groups:
+      pub:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:
