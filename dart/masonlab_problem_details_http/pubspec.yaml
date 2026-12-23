@@ -1,0 +1,17 @@
+name: masonlab_problem_details_http
+description: Turns every failed package:http call into an RFC 9457 problem with a stable code, field errors and the correlation id. Offline is a problem too.
+version: 0.1.0
+homepage: https://docs.masonlab.one/packages/problem-details/
+documentation: https://docs.masonlab.one/packages/problem-details/
+repository: https://github.com/masonlab-one/problem-details/tree/main/dart/masonlab_problem_details_http
+issue_tracker: https://github.com/masonlab-one/problem-details/issues
+topics: [http, rfc9457, problem-details, errors, http]
+resolution: workspace
+environment:
+  sdk: ^3.8.0
+dependencies:
+  http: ^1.5.0
+  masonlab_problem_details: ^0.1.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

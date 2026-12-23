@@ -59,3 +59,40 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
+
+  # The Dart packages in dart/ (one pub workspace). The job name is a required status check: keep it `dart`.
+  dart:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dart
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - name: Tests on the Dart VM
+        run: for p in masonlab_problem_details*/; do (cd "$p" && dart test) || exit 1; done
+      - name: Tests in Chrome, compiled to JavaScript and to WebAssembly
+        run: for p in masonlab_problem_details*/; do (cd "$p" && dart test -p chrome && dart test -p chrome -c dart2wasm) || exit 1; done
+      - name: The packages are ready to publish
+        run: for p in masonlab_problem_details*/; do (cd "$p" && dart pub publish --dry-run) || exit 1; done
+
+  # The lowest Dart SDK and the lowest http and Dio releases the pubspecs allow.
+  dart-minimum:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dart
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.8.0
+      - run: dart pub get
+      - run: dart pub downgrade http dio
+      - run: dart analyze
+      - run: for p in masonlab_problem_details*/; do (cd "$p" && dart test) || exit 1; done

@@ -189,6 +189,28 @@ try {
 See [Use it without Angular](https://docs.masonlab.one/packages/problem-details/flows/any-client/) for `fetch`,
 axios and other clients.
 
+## Dart and Flutter
+
+The same rules ship for Dart and Flutter on pub.dev, so a mobile app reads your API's errors exactly as the web app
+does:
+
+| Package                                                                                   | Use it with                                   |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------- |
+| [`masonlab_problem_details`](https://pub.dev/packages/masonlab_problem_details)           | Any client; pure Dart, no deps                |
+| [`masonlab_problem_details_http`](https://pub.dev/packages/masonlab_problem_details_http) | [package:http](https://pub.dev/packages/http) |
+| [`masonlab_problem_details_dio`](https://pub.dev/packages/masonlab_problem_details_dio)   | [Dio](https://pub.dev/packages/dio)           |
+
+```dart
+final dio = Dio()..interceptors.add(ProblemInterceptor());
+try {
+  await dio.post<void>('/api/users', data: user);
+} on DioException catch (error) {
+  final problem = error.problem; // the same ApiProblem: status, code, title, fieldErrors, correlationId
+}
+```
+
+See [Dart and Flutter](https://docs.masonlab.one/packages/problem-details/dart/getting-started/) for both clients.
+
 ## The server side
 
 Any server that writes RFC 9457 or RFC 7807 problem details works. ASP.NET Core's `AddProblemDetails()` with

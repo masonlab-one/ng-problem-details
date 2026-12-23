@@ -7,3 +7,7 @@ coverage/
 .vscode/
 temp/
 .angular/
+
+# Dart (dart/): libraries do not commit a lock file.
+.dart_tool/
+pubspec.lock

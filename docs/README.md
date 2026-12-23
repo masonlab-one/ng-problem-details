@@ -20,6 +20,12 @@ step to its flow page; every page ends with links to the previous and next page 
 | 7    | [API reference](reference.md)                            | Every public type, setting and option in one place, and the behaviour you can rely on.         |
 | 8    | [Troubleshooting and FAQ](troubleshooting.md)            | Fixes for the errors people hit first, and answers to common questions.                        |
 
+## Dart and Flutter
+
+The same rules for Dart and Flutter apps, in three pub.dev packages:
+[getting started](dart/getting-started.md), [package:http](dart/http.md), [Dio](dart/dio.md) and the
+[Dart API reference](dart/reference.md).
+
 ## Terms
 
 - **Problem details:** an error body as defined by RFC 9457 (and RFC 7807 before it): `type`, `title`, `status`,

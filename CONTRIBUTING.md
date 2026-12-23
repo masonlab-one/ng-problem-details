@@ -36,6 +36,21 @@ npm run lint:package # publint + are-the-types-wrong
 To run the tests on an older Angular major, as CI does: `node scripts/use-angular.mjs 20 && npm install && npm test`,
 then restore `package.json` and `package-lock.json` with git.
 
+## Dart packages
+
+The Dart packages live in `dart/`, one pub workspace. You need Dart 3.8 or later.
+
+```sh
+cd dart
+dart pub get
+dart format .
+dart analyze --fatal-infos
+cd masonlab_problem_details && dart test && dart test -p chrome   # and the same in the http and dio folders
+```
+
+One public type or function per file under `lib/src`, exported from the package's library file. Keep the rules the
+same as the TypeScript core: a change to how a problem is read goes into both, with the same tests.
+
 ## Releasing (maintainers)
 
 The full release flow, with the checks each step runs, is in [RELEASING.md](https://github.com/masonlab-one/problem-details/blob/main/RELEASING.md).

@@ -1,0 +1,48 @@
+name: release-dart
+# Publishes one Dart package from dart/ to pub.dev when its tag is pushed on main: masonlab_problem_details-v0.1.0,
+# masonlab_problem_details_http-v0.1.0 or masonlab_problem_details_dio-v0.1.0. The three are released together with the
+# same version: tag the core first, then the other two once it is on pub.dev.
+# Uses pub.dev automated publishing: no token is stored; pub.dev trusts this repository's GitHub OIDC token for tags
+# matching <package>-v{{version}}, run in the `pub.dev` environment.
+on:
+  push:
+    tags: ['masonlab_problem_details*-v[0-9]+.[0-9]+.[0-9]+*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dart
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag must be on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Tag must name a package and match its version and changelog
+        run: |
+          package="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          test -f "$package/pubspec.yaml" || { echo "::error::No Dart package $package in dart/"; exit 1; }
+          actual="$(sed -n 's/^version: *//p' "$package/pubspec.yaml")"
+          test "$actual" = "$version" || { echo "::error::Tag $GITHUB_REF_NAME does not match $package version $actual"; exit 1; }
+          grep -qE "^## \[$version\]" "$package/CHANGELOG.md" || { echo "::error::$package/CHANGELOG.md has no section for $version"; exit 1; }
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: for p in masonlab_problem_details*/; do (cd "$p" && dart test) || exit 1; done
+
+  publish:
+    needs: verify
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: pub.dev
+      working-directory: dart/{package}
+      use-flutter: false
