@@ -35,10 +35,11 @@ sequenceDiagram
     M->>GH: Create release with tag vX.Y.Z on main
     GH->>RW: push tag v*
     RW->>RW: Fail unless the tag is on main
-    RW->>RW: Fail unless the tag matches the package version
+    RW->>RW: Fail unless the tag matches the package version and the changelog has it
+    RW->>RW: npm ci, format, lint, typecheck, test, build, API report, package lint
     RW-->>M: Waits for "npm" environment approval
     M->>RW: Approve
-    RW->>RW: npm ci, test, build, API report, package lint
+    RW->>RW: npm ci, build
     RW->>NPM: npm publish ./dist --provenance --access public<br/>(dist-tag "next" for prereleases)
 ```
 
@@ -52,8 +53,9 @@ sequenceDiagram
 ## Guards
 
 - `main` is protected: pull request and the `node` check required, no force-push.
-- The release job refuses tags that are not on `main` or that do not match the package version.
-- The `npm` environment needs a maintainer's approval.
+- The `verify` job refuses tags that are not on `main`, do not match the package version or have no changelog section,
+  then runs every check.
+- The `npm` environment asks for a maintainer's approval only after `verify` has passed.
 - A published npm version cannot be reused, even after it is unpublished.
 
 ## Core package

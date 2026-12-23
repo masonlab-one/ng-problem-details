@@ -58,5 +58,6 @@ The full release flow, with the checks each step runs, is in [RELEASING.md](http
 1. Set the new version in `lib/package.json`.
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the new version and date, and add a fresh `[Unreleased]` section.
 3. Merge to `main`, then create a release with the tag `vX.Y.Z` on `main` (it must match `lib/package.json`). The
-   `release` workflow tests, builds and publishes to npm with provenance after the `npm` environment approval.
+   `release` workflow runs every check first, then waits for the `npm` environment approval and publishes to npm with
+   provenance.
    Pre-releases (`vX.Y.Z-rc.1`) go to the `next` dist-tag.
