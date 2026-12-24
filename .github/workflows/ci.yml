@@ -80,6 +80,13 @@ jobs:
         run: for p in masonlab_problem_details*/; do (cd "$p" && dart test -p chrome && dart test -p chrome -c dart2wasm) || exit 1; done
       - name: The packages are ready to publish
         run: for p in masonlab_problem_details*/; do (cd "$p" && dart pub publish --dry-run) || exit 1; done
+      # pub.dev refuses a topic listed twice, and the dry run above does not check for it.
+      - name: Each package lists every topic once
+        run: |
+          for f in masonlab_problem_details*/pubspec.yaml; do
+            twice="$(sed -n 's/^topics: *\[\(.*\)\]/\1/p' "$f" | tr ',' '\n' | tr -d ' ' | sort | uniq -d)"
+            if [ -n "$twice" ]; then echo "::error file=dart/$f::topics lists $twice more than once"; exit 1; fi
+          done
 
   # The lowest Dart SDK and the lowest http and Dio releases the pubspecs allow.
   dart-minimum:
