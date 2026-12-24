@@ -1,4 +1,6 @@
-# Dart: package:http
+# Use package:http with Dart
+
+_Step 2 of 5 in the [Dart reading order](../README.md#dart-and-flutter)._
 
 `masonlab_problem_details_http` gives you `ProblemClient`, a package:http `Client` that throws a `ProblemException` for
 every failed call.
@@ -59,4 +61,4 @@ A body that breaks while it is read still gives a problem with the status and th
 
 ---
 
-Previous: [Getting started](getting-started.md) · Next: [Dio](dio.md)
+Previous: [Getting started](getting-started.md) · Next: [Use Dio with Dart](dio.md)

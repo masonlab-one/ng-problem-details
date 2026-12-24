@@ -1,4 +1,6 @@
-# Dart: Dio
+# Use Dio with Dart
+
+_Step 3 of 5 in the [Dart reading order](../README.md#dart-and-flutter)._
 
 `masonlab_problem_details_dio` gives you `ProblemInterceptor`, which puts a `ProblemException` on every failed call's
 `DioException.error`, and `error.problem` to read it.
@@ -58,4 +60,4 @@ exception's `cause`.
 
 ---
 
-Previous: [package:http](http.md) · Next: [Reference](reference.md)
+Previous: [Use package:http with Dart](http.md) · Next: [Reference](reference.md)
