@@ -5,7 +5,7 @@ homepage: https://docs.masonlab.one/packages/problem-details/
 documentation: https://docs.masonlab.one/packages/problem-details/
 repository: https://github.com/masonlab-one/problem-details/tree/main/dart/masonlab_problem_details_http
 issue_tracker: https://github.com/masonlab-one/problem-details/issues
-topics: [http, rfc9457, problem-details, errors, http]
+topics: [http, rfc9457, problem-details, errors]
 resolution: workspace
 environment:
   sdk: ^3.8.0
