@@ -1,5 +1,7 @@
 # Dart and Flutter: getting started
 
+_Step 1 of 5 in the [Dart reading order](../README.md#dart-and-flutter)._
+
 The rules this repository's TypeScript packages use ship for Dart too, as three packages released together. A Flutter
 app and an Angular app on the same API then read every failure the same way: the same `code`, the same title rules,
 the same field errors.
@@ -85,4 +87,5 @@ correlation id from the body or a header.
 
 ---
 
-Next: [package:http](http.md) · [Dio](dio.md) · [Reference](reference.md)
+Next: [Use package:http with Dart](http.md) · [Use Dio with Dart](dio.md) · [Reference](reference.md) ·
+[Troubleshooting and FAQ](troubleshooting.md)

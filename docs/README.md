@@ -20,11 +20,27 @@ step to its flow page; every page ends with links to the previous and next page 
 | 7    | [API reference](reference.md)                            | Every public type, setting and option in one place, and the behaviour you can rely on.         |
 | 8    | [Troubleshooting and FAQ](troubleshooting.md)            | Fixes for the errors people hit first, and answers to common questions.                        |
 
+## JavaScript reading order
+
+`@masonlab/problem-details`, for React, Vue, Svelte, plain TypeScript, Node.js, Deno or Bun, has its own short path:
+
+| Step | Page                                               | What it covers                                                              |
+| ---- | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1    | [Getting started](core/getting-started.md)         | Start here: install to a failed request read and shown, one step at a time. |
+| 2    | [Use it without Angular](flows/any-client.md)      | `createProblemFetch`, `readProblem`, other HTTP clients and shared code.    |
+| 3    | [Troubleshooting and FAQ](core/troubleshooting.md) | Fixes for the problems people hit first, and answers to common questions.   |
+
 ## Dart and Flutter
 
-The same rules for Dart and Flutter apps, in three pub.dev packages:
-[getting started](dart/getting-started.md), [package:http](dart/http.md), [Dio](dart/dio.md) and the
-[Dart API reference](dart/reference.md).
+The same rules for Dart and Flutter apps, in three pub.dev packages, with their own reading order:
+
+| Step | Page                                               | What it covers                                                                        |
+| ---- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1    | [Getting started](dart/getting-started.md)         | Start here: pick the package for your client, turn failures into problems, show them. |
+| 2    | [Use package:http with Dart](dart/http.md)         | `ProblemClient`: wrap the client you have, or read a response yourself.               |
+| 3    | [Use Dio with Dart](dart/dio.md)                   | `ProblemInterceptor` and `error.problem`.                                             |
+| 4    | [API reference](dart/reference.md)                 | Every public type and option of the three packages.                                   |
+| 5    | [Troubleshooting and FAQ](dart/troubleshooting.md) | Fixes for the problems people hit first, and answers to common questions.             |
 
 ## Terms
 

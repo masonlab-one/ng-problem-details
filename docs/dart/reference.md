@@ -1,5 +1,7 @@
 # Dart: API reference
 
+_Step 4 of 5 in the [Dart reading order](../README.md#dart-and-flutter)._
+
 Every export of the three packages. The client packages re-export the core.
 
 ## `masonlab_problem_details`
@@ -44,4 +46,4 @@ Every export of the three packages. The client packages re-export the core.
 
 ---
 
-Previous: [Dio](dio.md) · Back to [Getting started](getting-started.md)
+Previous: [Use Dio with Dart](dio.md) · Next: [Troubleshooting and FAQ](troubleshooting.md)
