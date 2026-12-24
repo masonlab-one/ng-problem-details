@@ -16,3 +16,4 @@ export 'src/problem_from.dart';
 export 'src/problem_of.dart';
 export 'src/problem_options.dart';
 export 'src/problem_source.dart';
+export 'src/problem_title_source.dart';

@@ -10,12 +10,7 @@ ApiProblem failure(
 }) {
   final lower = {for (final MapEntry(:key, :value) in headers.entries) key.toLowerCase(): value};
   return problemFrom(
-    ProblemSource(
-      status: status,
-      reasonPhrase: reasonPhrase,
-      header: (name) => lower[name.toLowerCase()],
-      body: body,
-    ),
+    ProblemSource(status: status, reasonPhrase: reasonPhrase, header: (name) => lower[name.toLowerCase()], body: body),
     options,
   );
 }
@@ -124,6 +119,25 @@ void main() {
         'Internal Server Error',
       );
       expect(failure(0, null, options: options).title, 'The server could not be reached');
+    });
+
+    test('says where the title came from, so the app can show its own text', () {
+      const options = ProblemOptions(fallbackTitle: 'Something went wrong');
+      final server = failure(400, {'title': 'Email is taken'}, options: options);
+      final fallback = failure(503, '<html>', reasonPhrase: 'Service Unavailable', options: options);
+      final status = failure(503, '<html>', reasonPhrase: 'Service Unavailable');
+      final network = failure(0, null);
+
+      expect(
+        [server.titleSource, fallback.titleSource, status.titleSource, network.titleSource],
+        [ProblemTitleSource.server, ProblemTitleSource.fallback, ProblemTitleSource.status, ProblemTitleSource.network],
+      );
+      expect(server.serverTitle, 'Email is taken');
+      expect(status.title, 'Service Unavailable');
+      expect(status.serverTitle, isNull);
+      expect(fallback.serverTitle, isNull);
+      expect(network.serverTitle, isNull);
+      expect(const ApiProblem(status: 404, code: 'NotFound', title: 'Order not found').serverTitle, 'Order not found');
     });
 
     test('ignores a body that is not a problem', () {

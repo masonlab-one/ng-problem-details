@@ -4,6 +4,7 @@ import 'package:masonlab_problem_details/src/is_problem_details.dart';
 import 'package:masonlab_problem_details/src/network_problem.dart';
 import 'package:masonlab_problem_details/src/problem_options.dart';
 import 'package:masonlab_problem_details/src/problem_source.dart';
+import 'package:masonlab_problem_details/src/problem_title_source.dart';
 
 const _standardMembers = {'type', 'title', 'status', 'detail', 'instance'};
 
@@ -37,12 +38,18 @@ ApiProblem problemFrom(ProblemSource source, [ProblemOptions options = const Pro
   final body = isProblemDetails(source.body)
       ? (source.body! as Map).cast<Object?, Object?>()
       : const <Object?, Object?>{};
+  final (title, titleSource) = switch ((_nonEmpty(body['title']), _nonEmpty(options.fallbackTitle))) {
+    (final String server, _) => (server, ProblemTitleSource.server),
+    (null, final String fallback) => (fallback, ProblemTitleSource.fallback),
+    (null, null) => (_statusTitle(source), ProblemTitleSource.status),
+  };
   return ApiProblem(
     status: source.status,
     type: _nonEmpty(body['type']) ?? 'about:blank',
     // Never the `type` URI: a feature comparing codes would silently never match it.
     code: _firstString(body, options.codeKeys) ?? (options.codeForStatus ?? codeForStatus)(source.status),
-    title: _nonEmpty(body['title']) ?? _nonEmpty(options.fallbackTitle) ?? _statusTitle(source),
+    title: title,
+    titleSource: titleSource,
     detail: _nonEmpty(body['detail']),
     instance: _nonEmpty(body['instance']),
     fieldErrors: _fieldErrors(body),

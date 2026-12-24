@@ -29,6 +29,7 @@ describe('toApiProblem', () => {
       type: 'https://example.com/probs/out-of-credit',
       code: 'Conflict',
       title: 'You do not have enough credit.',
+      titleSource: 'server',
       detail: 'Your current balance is 30, but that costs 50.',
       instance: '/account/12345/msgs/abc',
       fieldErrors: {},

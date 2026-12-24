@@ -32,7 +32,8 @@ final class ProblemOptions {
   final String Function(int status)? codeForStatus;
 
   /// The title for a problem whose body has none, instead of the reason phrase ("Not Found"). Use it to keep raw HTTP
-  /// wording off the screen or to translate it. A blank value is ignored.
+  /// wording off the screen or to translate it. A blank value is ignored. To pick text per status or by a locale that
+  /// changes at run time, check [ApiProblem.titleSource] or [ApiProblem.serverTitle] where you show the problem.
   final String? fallbackTitle;
 
   /// What to show when no response arrived. Override it to translate the text.

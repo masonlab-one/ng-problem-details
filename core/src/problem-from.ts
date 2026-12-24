@@ -26,12 +26,15 @@ export function problemFrom(source: ProblemSource, options: ProblemOptions = {})
     }
   }
   const statusCode = options.codeForStatus ?? codeForStatus;
+  const serverTitle = nonEmptyString(body?.title);
+  const fallbackTitle = nonEmptyString(options.fallbackTitle);
   return {
     status: source.status,
     type: nonEmptyString(body?.type) ?? 'about:blank',
     // Never the `type` URI: a feature comparing codes would silently never match it.
     code: firstString(body, options.codeKeys ?? ['code', 'errorCode']) ?? statusCode(source.status),
-    title: nonEmptyString(body?.title) ?? nonEmptyString(options.fallbackTitle) ?? statusTitle(source),
+    title: serverTitle ?? fallbackTitle ?? statusTitle(source),
+    titleSource: serverTitle ? 'server' : fallbackTitle ? 'fallback' : 'status',
     detail: nonEmptyString(body?.detail),
     instance: nonEmptyString(body?.instance),
     fieldErrors: readFieldErrors(body),

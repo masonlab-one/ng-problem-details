@@ -6,6 +6,13 @@ All notable changes to `@masonlab/problem-details` are recorded here. The format
 
 ## [Unreleased]
 
+### Added
+
+- `ApiProblem.titleSource` (`server`, `fallback`, `status` or `network`) and the `ProblemTitleSource` type: where the
+  title came from. Show `title` only when it is `server` to put your own text, per status or per language, in place of
+  protocol wording such as "Service Unavailable". `problemFrom` and `networkProblem` always set it; a test that
+  compares a whole problem with `toEqual` now needs it too.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

@@ -17,6 +17,7 @@ export function networkProblem(options: ProblemOptions = {}, correlationId?: str
     type: 'about:blank',
     code: 'Network',
     title: network.title,
+    titleSource: 'network',
     detail: network.detail,
     fieldErrors: {},
     correlationId,

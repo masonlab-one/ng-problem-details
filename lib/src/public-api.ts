@@ -11,4 +11,4 @@ export {
   normaliseFieldPath,
   ProblemError,
 } from '@masonlab/problem-details';
-export type { ApiProblem, ProblemDetails, ProblemOptions } from '@masonlab/problem-details';
+export type { ApiProblem, ProblemDetails, ProblemOptions, ProblemTitleSource } from '@masonlab/problem-details';

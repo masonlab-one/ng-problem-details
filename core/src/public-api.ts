@@ -14,4 +14,5 @@ export { problemFrom } from './problem-from.js';
 export { problemOf } from './problem-of.js';
 export type { ProblemOptions } from './problem-options.js';
 export type { ProblemSource } from './problem-source.js';
+export type { ProblemTitleSource } from './problem-title-source.js';
 export { readProblem } from './read-problem.js';

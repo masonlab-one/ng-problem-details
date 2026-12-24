@@ -25,7 +25,8 @@ the response with the default options. Add `ProblemInterceptor(options: ...)` to
 ## The title says "Not Found" or "Bad Gateway"
 
 The body had no title, so the package used the standard reason phrase for the status. To show your own text instead,
-set `fallbackTitle` in `ProblemOptions`. See [Getting started](getting-started.md#4-translate-the-fixed-text).
+set `fallbackTitle` in `ProblemOptions`, or use `serverTitle` where you show it. See
+[Getting started](getting-started.md#4-translate-the-fixed-text).
 
 ## My server sends its error code in another property
 

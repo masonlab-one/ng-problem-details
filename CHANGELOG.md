@@ -6,6 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Re-exports the core's `ProblemTitleSource`. Problems now carry `titleSource`, so an app can tell a title the server
+  wrote from one the package filled in. Needs `@masonlab/problem-details` 0.2.0.
+
 ## [0.2.0] - 2026-12-22
 
 ### Changed

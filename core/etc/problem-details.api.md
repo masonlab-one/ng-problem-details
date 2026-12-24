@@ -14,6 +14,7 @@ export interface ApiProblem {
     readonly instance?: string;
     readonly status: number;
     readonly title: string;
+    readonly titleSource?: ProblemTitleSource;
     readonly type: string;
 }
 
@@ -91,6 +92,9 @@ export interface ProblemSource {
     readonly status: number;
     readonly statusText?: string | null;
 }
+
+// @public
+export type ProblemTitleSource = 'server' | 'fallback' | 'status' | 'network';
 
 // @public
 export function readProblem(response: Response, options?: ProblemOptions): Promise<ApiProblem>;
