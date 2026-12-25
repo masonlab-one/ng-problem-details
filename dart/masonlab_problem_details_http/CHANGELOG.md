@@ -7,6 +7,12 @@ The three Dart packages are released together with the same version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Changed
+
+- Needs `masonlab_problem_details` 0.2.0, so problems carry `titleSource` and `serverTitle`.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

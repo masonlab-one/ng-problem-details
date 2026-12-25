@@ -6,10 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Added
 
 - Re-exports the core's `ProblemTitleSource`. Problems now carry `titleSource`, so an app can tell a title the server
-  wrote from one the package filled in. Needs `@masonlab/problem-details` 0.2.0.
+  wrote from one the package filled in. Needs `@masonlab/problem-details` 0.2.0, which it now depends on.
 
 ## [0.2.0] - 2026-12-22
 
@@ -48,7 +50,8 @@ All notable changes to this project are recorded here. The format follows
 - Supports Angular 20, 21 and 22; no decorators, no dependencies besides Angular and RxJS. Published with npm
   provenance.
 
-[Unreleased]: https://github.com/masonlab-one/problem-details/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/problem-details/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/masonlab-one/problem-details/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/masonlab-one/problem-details/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/masonlab-one/problem-details/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/masonlab-one/problem-details/releases/tag/v0.1.0

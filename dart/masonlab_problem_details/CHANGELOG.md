@@ -7,6 +7,8 @@ The three Dart packages are released together with the same version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 ### Added
 
 - `ApiProblem.titleSource` and the `ProblemTitleSource` enum (`server`, `fallback`, `status`, `network`): where the

@@ -1,6 +1,6 @@
 {
   "name": "@masonlab/problem-details",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "RFC 9457 problem details for any JavaScript client: one normalised error for every failed HTTP call, with field errors, codes and correlation ids. Works with fetch, React, Vue, Svelte, Node and any HTTP client.",
   "keywords": [
     "problem-details",

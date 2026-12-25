@@ -6,6 +6,8 @@ All notable changes to `@masonlab/problem-details` are recorded here. The format
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 ### Added
 
 - `ApiProblem.titleSource` (`server`, `fallback`, `status` or `network`) and the `ProblemTitleSource` type: where the
@@ -23,5 +25,6 @@ All notable changes to `@masonlab/problem-details` are recorded here. The format
   requests), `problemOf`, `networkProblem`, `parseProblemBody`, `ProblemError`, and the shared `fieldErrorsFor`,
   `normaliseFieldPath`, `codeForStatus` and `isProblemDetails`.
 
-[Unreleased]: https://github.com/masonlab-one/problem-details/compare/core-v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/problem-details/compare/core-v0.2.0...HEAD
+[0.2.0]: https://github.com/masonlab-one/problem-details/compare/core-v0.1.0...core-v0.2.0
 [0.1.0]: https://github.com/masonlab-one/problem-details/releases/tag/core-v0.1.0
