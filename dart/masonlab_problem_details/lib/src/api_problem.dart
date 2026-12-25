@@ -1,4 +1,5 @@
 import 'package:masonlab_problem_details/src/normalise_field_path.dart';
+import 'package:masonlab_problem_details/src/problem_title_source.dart';
 
 /// Every HTTP failure in one normalised shape, so no feature parses an error response itself.
 ///
@@ -10,6 +11,7 @@ final class ApiProblem {
     required this.status,
     required this.code,
     required this.title,
+    this.titleSource = ProblemTitleSource.server,
     this.type = 'about:blank',
     this.detail,
     this.instance,
@@ -28,8 +30,16 @@ final class ApiProblem {
   /// implies (see [codeForStatus]), or `Network`.
   final String code;
 
-  /// The summary to show. Never empty.
+  /// The summary to show. Never empty: when the body has no title it is [ProblemOptions.fallbackTitle] or the status's
+  /// reason phrase, and [titleSource] says which.
   final String title;
+
+  /// Where [title] came from. [ProblemTitleSource.server] unless [problemFrom] or [networkProblem] filled it in.
+  final ProblemTitleSource titleSource;
+
+  /// [title] when the server wrote it, else null: `problem.detail ?? problem.serverTitle ?? l10n.somethingWentWrong`
+  /// shows the app's own text instead of protocol wording such as "Service Unavailable".
+  String? get serverTitle => titleSource == ProblemTitleSource.server ? title : null;
 
   /// The occurrence-specific explanation, when the server sent one.
   final String? detail;

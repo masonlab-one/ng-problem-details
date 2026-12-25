@@ -26,7 +26,14 @@ standard reason phrase for the status. If you see it, the error was not normalis
 ## The title says "Not Found" or "Bad Gateway"
 
 The body had no title, so the package used the status text or the standard reason phrase. To show your own text
-instead, pass `fallbackTitle`: `problemDetailsInterceptor({ fallbackTitle: 'Something went wrong' })`.
+instead, pass `fallbackTitle`: `problemDetailsInterceptor({ fallbackTitle: 'Something went wrong' })`. To choose the
+text where you show it (per status, or in a language picked at run time), check `titleSource`: it is `server` only when
+the body had a title.
+
+```ts
+const text =
+  problem.detail ?? (problem.titleSource === 'server' ? problem.title : undefined) ?? $localize`Something went wrong`;
+```
 
 ## My server sends its error code in another property
 

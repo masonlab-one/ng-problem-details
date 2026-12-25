@@ -1,6 +1,6 @@
 name: masonlab_problem_details_dio
 description: A Dio interceptor that puts an RFC 9457 problem with a stable code, field errors and the correlation id on every failed call. Offline too.
-version: 0.1.0
+version: 0.2.0
 homepage: https://docs.masonlab.one/packages/problem-details/
 documentation: https://docs.masonlab.one/packages/problem-details/
 repository: https://github.com/masonlab-one/problem-details/tree/main/dart/masonlab_problem_details_dio
@@ -11,7 +11,7 @@ environment:
   sdk: ^3.8.0
 dependencies:
   dio: ^5.4.0
-  masonlab_problem_details: ^0.1.0
+  masonlab_problem_details: ^0.2.0
 dev_dependencies:
   lints: ^6.0.0
   test: ^1.25.0

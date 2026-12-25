@@ -1,6 +1,6 @@
 name: masonlab_problem_details
 description: Reads RFC 9457 problem details from any failed HTTP response into one typed problem with a stable code, field errors and the correlation id. Pure Dart.
-version: 0.1.0
+version: 0.2.0
 homepage: https://docs.masonlab.one/packages/problem-details/
 documentation: https://docs.masonlab.one/packages/problem-details/
 repository: https://github.com/masonlab-one/problem-details/tree/main/dart/masonlab_problem_details

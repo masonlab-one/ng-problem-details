@@ -16,7 +16,8 @@ export interface ProblemOptions {
   readonly codeForStatus?: (status: number) => string;
   /**
    * The title for a problem whose body has none, instead of the status text or the standard reason phrase ("Not
-   * Found"). Use it to keep raw HTTP wording off the page or to translate it. A blank value is ignored.
+   * Found"). Use it to keep raw HTTP wording off the page or to translate it. A blank value is ignored. To pick text
+   * per status or by a locale that changes at run time, check {@link ApiProblem.titleSource} where you show the problem.
    */
   readonly fallbackTitle?: string;
   /** What to show when no response arrived. Override it to translate the text. */

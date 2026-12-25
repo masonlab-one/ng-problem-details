@@ -69,20 +69,23 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    T1{"body.title not blank?"} -->|yes| A1([body title])
+    T1{"body.title not blank?"} -->|yes| A1(["body title<br/>titleSource: server"])
     T1 -->|no| TF{"fallbackTitle set<br/>and not blank?"}
-    TF -->|yes| AF([fallbackTitle])
+    TF -->|yes| AF(["fallbackTitle<br/>titleSource: fallback"])
     TF -->|no| T2{"statusText not blank,<br/>not 'OK', not 'Unknown Error'?"}
-    T2 -->|yes| A2([status text])
+    T2 -->|yes| A2(["status text<br/>titleSource: status"])
     T2 -->|no| T3{"standard reason phrase<br/>for the status?"}
-    T3 -->|yes| A3(["e.g. 'Unprocessable Content'"])
-    T3 -->|no| A4(["'Request failed'"])
+    T3 -->|yes| A3(["e.g. 'Unprocessable Content'<br/>titleSource: status"])
+    T3 -->|no| A4(["'Request failed'<br/>titleSource: status"])
 ```
 
 HTTP/2 has no status text, and Angular fills in `OK`; that is ignored so a 500 never reads "OK".
 
 To keep HTTP wording off the page, or to translate it, set `fallbackTitle`: a problem without a body title then reads
 that text instead of the status text or reason phrase.
+
+`titleSource` records which branch gave the title, and is `network` for a request that got no response. Show `title`
+only when it is `server` to fall back to your own text per status or per language at the place you show the problem.
 
 ```ts
 problemDetailsInterceptor({ fallbackTitle: 'Something went wrong' });

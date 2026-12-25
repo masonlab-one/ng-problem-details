@@ -37,23 +37,24 @@ flowchart LR
 
 ## Exports you use
 
-| Export                                                       | Entry point | Role                                                                                      |
-| ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------------- |
-| `problemDetailsInterceptor(options)`                         | main        | Functional interceptor that turns failed responses into `ApiError`.                       |
-| `toApiProblem(response, options)`                            | main        | Builds an `ApiProblem` from any `HttpErrorResponse`.                                      |
-| `problemOf(error, options)`                                  | main        | Gets the `ApiProblem` from an `ApiError`, an `HttpErrorResponse`, or returns `undefined`. |
-| `fieldErrorsFor(problem, field)`                             | main        | Messages for one field, whatever path style the server used.                              |
-| `normaliseFieldPath(field)`                                  | main        | Turns any field path into `a.b.0.c` form, lower case.                                     |
-| `codeForStatus(status)`                                      | main        | The default status-to-code table.                                                         |
-| `isProblemDetails(value)`                                    | main        | Type guard for a problem-details-like object.                                             |
-| `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions` | main        | Types.                                                                                    |
-| `ProblemError`                                               | main        | The base class of `ApiError`, shared with non-Angular code.                               |
-| `applyProblemToForm(form, problem, options)`                 | forms       | Puts field errors on matching controls and returns the rest.                              |
+| Export                                                                             | Entry point | Role                                                                                      |
+| ---------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `problemDetailsInterceptor(options)`                                               | main        | Functional interceptor that turns failed responses into `ApiError`.                       |
+| `toApiProblem(response, options)`                                                  | main        | Builds an `ApiProblem` from any `HttpErrorResponse`.                                      |
+| `problemOf(error, options)`                                                        | main        | Gets the `ApiProblem` from an `ApiError`, an `HttpErrorResponse`, or returns `undefined`. |
+| `fieldErrorsFor(problem, field)`                                                   | main        | Messages for one field, whatever path style the server used.                              |
+| `normaliseFieldPath(field)`                                                        | main        | Turns any field path into `a.b.0.c` form, lower case.                                     |
+| `codeForStatus(status)`                                                            | main        | The default status-to-code table.                                                         |
+| `isProblemDetails(value)`                                                          | main        | Type guard for a problem-details-like object.                                             |
+| `ApiError`, `ApiProblem`, `ProblemDetails`, `ProblemOptions`, `ProblemTitleSource` | main        | Types.                                                                                    |
+| `ProblemError`                                                                     | main        | The base class of `ApiError`, shared with non-Angular code.                               |
+| `applyProblemToForm(form, problem, options)`                                       | forms       | Puts field errors on matching controls and returns the rest.                              |
 
 ## Behaviour you can rely on
 
 - **One shape for every failure.** Components never parse `HttpErrorResponse` themselves.
-- **Never empty.** `title` always has text; offline is a problem (`Network`), not a crash.
+- **Never empty.** `title` always has text; offline is a problem (`Network`), not a crash. `titleSource` (`server`,
+  `fallback`, `status` or `network`) says where the text came from.
 - **Codes, not URIs.** `code` comes from the body or the status; `type` is never used as a code, so comparisons do not
   silently fail.
 - **One small dependency** besides Angular and RxJS: the framework-free core, which holds the normalising rules, so an
@@ -76,6 +77,7 @@ React, Vue and Svelte apps. The Angular package re-exports the members marked "b
 | `ProblemError`                                         | both               | An `Error` with the `problem`; `ApiError` extends it.                                    |
 | `fieldErrorsFor`, `normaliseFieldPath`                 | both               | As above.                                                                                |
 | `codeForStatus`, `isProblemDetails`                    | both               | As above.                                                                                |
+| `ProblemTitleSource`                                   | both               | Where `ApiProblem.title` came from.                                                      |
 | `ApiProblem`, `ProblemDetails`, `ProblemOptions`       | both               | Types.                                                                                   |
 | `ProblemSource`, `HeaderReader`, `ProblemFetchOptions` | no                 | Types: the input of `problemFrom`, a header lookup, the options of `createProblemFetch`. |
 

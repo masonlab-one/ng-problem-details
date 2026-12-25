@@ -1,3 +1,5 @@
+import type { ProblemTitleSource } from './problem-title-source.js';
+
 /**
  * Every HTTP failure in one normalised shape, so no feature parses an error response itself. A request that never got
  * a response (offline, CORS, a dropped connection) has status 0 and the `Network` code.
@@ -12,8 +14,17 @@ export interface ApiProblem {
    * status implies (`Validation`, `Unauthorized`, `Forbidden`, `NotFound`, `Conflict`, `Unexpected`), or `Network`.
    */
   readonly code: string;
-  /** The summary to show. Never empty. */
+  /**
+   * The summary to show. Never empty: when the body has no title it is {@link ProblemOptions.fallbackTitle} or the
+   * status's reason phrase, and {@link ApiProblem.titleSource} says which.
+   */
   readonly title: string;
+  /**
+   * Where {@link ApiProblem.title} came from. Always set by `problemFrom` and `networkProblem`; a problem built by hand
+   * may leave it out. Show `title` only when it is `server` to put the app's own text in place of protocol wording:
+   * `problem.detail ?? (problem.titleSource === 'server' ? problem.title : undefined) ?? 'Something went wrong'`.
+   */
+  readonly titleSource?: ProblemTitleSource;
   /** The occurrence-specific explanation, when the server sent one. */
   readonly detail?: string;
   /** The RFC 9457 `instance`, when the server sent one. */

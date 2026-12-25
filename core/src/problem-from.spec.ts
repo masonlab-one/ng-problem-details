@@ -24,6 +24,7 @@ describe('problemFrom', () => {
       type: 'https://tools.ietf.org/html/rfc9110#section-15.5.1',
       code: 'Validation',
       title: 'One or more validation errors occurred.',
+      titleSource: 'server',
       detail: undefined,
       instance: undefined,
       fieldErrors: { Email: ['Email is required.'] },
@@ -37,6 +38,18 @@ describe('problemFrom', () => {
     expect(problemFrom({ status: 503, statusText: '' }).title).toBe('Service Unavailable');
     expect(problemFrom({ status: 599 }).title).toBe('Request failed');
     expect(problemFrom({ status: 404 }, { fallbackTitle: 'Something went wrong' }).title).toBe('Something went wrong');
+  });
+
+  it('says where the title came from, so the app can show its own text', () => {
+    const fallbackTitle = 'Something went wrong';
+
+    expect(problemFrom({ status: 400, body: { title: 'Email is taken' } }, { fallbackTitle }).titleSource).toBe(
+      'server',
+    );
+    expect(problemFrom({ status: 503, body: '<html>' }, { fallbackTitle }).titleSource).toBe('fallback');
+    const status = problemFrom({ status: 503, statusText: 'Service Unavailable', body: '<html>' });
+    expect([status.title, status.titleSource]).toEqual(['Service Unavailable', 'status']);
+    expect(problemFrom({ status: 0 }).titleSource).toBe('network');
   });
 
   it('takes the correlation id from a header when the body has none', () => {

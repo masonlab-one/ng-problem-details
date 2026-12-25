@@ -15,6 +15,7 @@ import { normaliseFieldPath } from '@masonlab/problem-details';
 import { ProblemDetails } from '@masonlab/problem-details';
 import { ProblemError } from '@masonlab/problem-details';
 import { ProblemOptions } from '@masonlab/problem-details';
+import { ProblemTitleSource } from '@masonlab/problem-details';
 
 // @public
 export class ApiError extends ProblemError {
@@ -49,6 +50,8 @@ export { ProblemError }
 export function problemOf(error: unknown, options?: ProblemOptions): ApiProblem | undefined;
 
 export { ProblemOptions }
+
+export { ProblemTitleSource }
 
 // @public
 export function toApiProblem(response: HttpErrorResponse, options?: ProblemOptions): ApiProblem;

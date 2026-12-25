@@ -79,6 +79,14 @@ ProblemOptions(
 )
 ```
 
+`fallbackTitle` is fixed when the options are made. When the text depends on the status, or on a language the user can
+change while the app runs, pick it where you show the problem instead. `serverTitle` is the title only when the server
+wrote it, and `titleSource` says where any title came from (`server`, `fallback`, `status` or `network`):
+
+```dart
+final text = problem.detail ?? problem.serverTitle ?? l10n.somethingWentWrong;
+```
+
 ## How a failure becomes a problem
 
 The rules are the same as in [Normalise a problem](../flows/normalise-problem.md): status, `code` from the body or

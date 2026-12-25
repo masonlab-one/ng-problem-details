@@ -7,6 +7,15 @@ The three Dart packages are released together with the same version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- `ApiProblem.titleSource` and the `ProblemTitleSource` enum (`server`, `fallback`, `status`, `network`): where the
+  title came from. `ApiProblem.serverTitle` is the title only when the server wrote it, so
+  `problem.detail ?? problem.serverTitle ?? l10n.somethingWentWrong` shows the app's own text instead of "Service
+  Unavailable". A hand-made `ApiProblem` defaults to `server`.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
